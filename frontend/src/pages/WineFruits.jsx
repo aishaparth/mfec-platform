@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, Legend, CartesianGrid, LabelList } from 'recharts';
 import MeghalayaMap from '../components/MeghalayaMap';
 import { getSuitColor, getSuitClass, lulcData, waterData, climateData, ndviData, getNDVIColor, getWaterColor } from '../data/districtData';
-import { useData } from '../context/DataContext';
+import { useData, latestByDistrict } from '../context/DataContext';
 
 const CROPS = [
   { key: 'plum',         label: 'Plum',          emoji: '🫐', color: '#4A148C', bg: '#F3E5F5', optimalTemp: '12–20°C', rainfall: '1,800–3,500mm', elevation: '900–1,800m',  desc: 'Cool-climate plum thrives in the Khasi & Jaintia Hills above 1,000m. High chill-hour requirements are met in higher-elevation blocks.' },
@@ -354,7 +354,48 @@ function downloadWinemakersProfileReport(winemakers) {
 
 // ────────────────────────────────────────────────────────────────────────────
 export default function WineFruits() {
-  const { suitabilityData, winemakers } = useData();
+  const { suitabilityData, winemakers, rainfallYearly, temperatureYearly, ndviYearly, ndwiYearly, lulcYearly } = useData();
+
+  // Same shapes as waterData/climateData/ndviData/lulcData — only the fields
+  // now admin-editable via the yearly datasets are overridden, so every
+  // existing read site below keeps working unchanged.
+  const waterDataLive = waterData.map(d => {
+    const r = latestByDistrict(rainfallYearly, d.district);
+    return { ...d, rainfall: (r && r.annualRainfallMm) || d.rainfall };
+  });
+  const climateDataLive = climateData.map(d => {
+    const r = latestByDistrict(rainfallYearly, d.district);
+    const t = latestByDistrict(temperatureYearly, d.district);
+    return {
+      ...d,
+      temp:       (t && t.meanTemperature)  || d.temp,
+      rainfall:   (r && r.annualRainfallMm) || d.rainfall,
+      frostDays:  (t && t.frostRiskDays) ?? d.frostDays,
+      frostLevel: (t && t.frostRiskLevel)  || d.frostLevel,
+    };
+  });
+  const ndviDataLive = ndviData.map(d => {
+    const n = latestByDistrict(ndviYearly, d.district);
+    const w = latestByDistrict(ndwiYearly, d.district);
+    const l = latestByDistrict(lulcYearly, d.district);
+    return {
+      ...d,
+      season:             (n && n.season) || d.season,
+      ndvi:               (n && n.ndvi) ?? d.ndvi,
+      ndviClass:          (n && n.ndviClass) || d.ndviClass,
+      healthStatus:       (n && n.healthStatus) || d.healthStatus,
+      vegetationCoverPct: (n && n.vegetationCoverPct) ?? d.vegetationCoverPct,
+      anomalyFlag:        n ? (n.anomalyFlag === true || n.anomalyFlag === 'true') : d.anomalyFlag,
+      prevSeasonNDVI:     (n && n.prevSeasonNDVI) ?? d.prevSeasonNDVI,
+      ndwi:               (w && w.ndwi) ?? d.ndwi,
+      moistureStress:     (w && w.moistureStress) || d.moistureStress,
+      buckwheatCoverHa:   (l && l.buckwheatCoverHa) ?? d.buckwheatCoverHa,
+    };
+  });
+  const lulcDataLive = lulcData.map(d => {
+    const l = latestByDistrict(lulcYearly, d.district);
+    return l ? { ...d, ...l } : d;
+  });
   const [activeTab,                 setActiveTab]                 = useState('suitability');
   const [activeCrop,                setActiveCrop]                = useState('plum');
   const [selectedDistrict,          setSelectedDistrict]          = useState('East Khasi Hills');
@@ -400,10 +441,10 @@ export default function WineFruits() {
   const sorted = [...suitabilityData].sort((a, b) => b[activeCrop] - a[activeCrop]);
 
   const selectedSuit    = suitabilityData.find(d => d.district === selectedDistrict);
-  const selectedLulc    = lulcData.find(d => d.district === selectedDistrict);
-  const selectedWater   = waterData.find(d => d.district === selectedDistrict);
-  const selectedClimate = climateData.find(d => d.district === selectedDistrict);
-  const selectedNdvi    = ndviData.find(d => d.district === selectedDistrict);
+  const selectedLulc    = lulcDataLive.find(d => d.district === selectedDistrict);
+  const selectedWater   = waterDataLive.find(d => d.district === selectedDistrict);
+  const selectedClimate = climateDataLive.find(d => d.district === selectedDistrict);
+  const selectedNdvi    = ndviDataLive.find(d => d.district === selectedDistrict);
 
   // ── Layer score normalisation (all → 0–100) ──────────────────────────────
   const getLayerScore = (districtName, layerKey) => {
@@ -412,15 +453,15 @@ export default function WineFruits() {
       return d ? d[activeCrop] : 0;
     }
     if (layerKey === 'water') {
-      const d = waterData.find(s => s.district === districtName);
+      const d = waterDataLive.find(s => s.district === districtName);
       return { 'Very High': 100, 'High': 75, 'Medium': 50, 'Low': 25 }[d?.waterClass] || 0;
     }
     if (layerKey === 'ndvi') {
-      const d = ndviData.find(s => s.district === districtName);
+      const d = ndviDataLive.find(s => s.district === districtName);
       return Math.round((d?.ndvi || 0) * 100);
     }
     if (layerKey === 'cropland') {
-      const d = lulcData.find(s => s.district === districtName);
+      const d = lulcDataLive.find(s => s.district === districtName);
       // Normalise: 0–15% cropland range → 0–100 score (higher = more expansion land)
       return Math.min(Math.round((d?.croplandPct || 0) / 15 * 100), 100);
     }
@@ -450,9 +491,9 @@ export default function WineFruits() {
       const layer = LAYERS.find(l => l.key === lk);
       const score = getLayerScore(name, lk);
       const raw =
-        lk === 'water'    ? waterData.find(d => d.district === name)?.waterClass
-        : lk === 'ndvi'   ? ndviData.find(d => d.district === name)?.ndvi
-        : lk === 'cropland' ? `${lulcData.find(d => d.district === name)?.croplandPct}%`
+        lk === 'water'    ? waterDataLive.find(d => d.district === name)?.waterClass
+        : lk === 'ndvi'   ? ndviDataLive.find(d => d.district === name)?.ndvi
+        : lk === 'cropland' ? `${lulcDataLive.find(d => d.district === name)?.croplandPct}%`
         : `${score}/100`;
       return `<div class="popup-row">
         <span class="popup-label">${layer.icon} ${layer.label}</span>
@@ -526,10 +567,10 @@ export default function WineFruits() {
       : s.peach >= s.passionFruit ? '🍑 Peach' : '🥭 Passion';
     return {
       ...s, best, bestCrop,
-      w: waterData.find(d => d.district === s.district),
-      c: climateData.find(d => d.district === s.district),
-      n: ndviData.find(d => d.district === s.district),
-      l: lulcData.find(d => d.district === s.district),
+      w: waterDataLive.find(d => d.district === s.district),
+      c: climateDataLive.find(d => d.district === s.district),
+      n: ndviDataLive.find(d => d.district === s.district),
+      l: lulcDataLive.find(d => d.district === s.district),
     };
   }).sort((a, b) => b.best - a.best);
 
@@ -1154,8 +1195,8 @@ export default function WineFruits() {
 
                   {/* Geo context for selected enterprise district */}
                   {(() => {
-                    const w = waterData.find(d => d.district === selectedEnterpriseDistrict);
-                    const n = ndviData.find(d => d.district === selectedEnterpriseDistrict);
+                    const w = waterDataLive.find(d => d.district === selectedEnterpriseDistrict);
+                    const n = ndviDataLive.find(d => d.district === selectedEnterpriseDistrict);
                     const s = suitabilityData.find(d => d.district === selectedEnterpriseDistrict);
                     if (!w || !n || !s) return null;
                     return (

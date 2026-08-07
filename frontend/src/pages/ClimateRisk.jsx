@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid, Legend, LineChart, Line } from 'recharts';
 import MeghalayaMap from '../components/MeghalayaMap';
 import { climateData, getFrostColor } from '../data/districtData';
+import { useData, latestByDistrict } from '../context/DataContext';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -27,12 +28,28 @@ const rainfallChartData = MONTHS.map((m, i) => {
 });
 
 export default function ClimateRisk() {
+  const { rainfallYearly, temperatureYearly } = useData();
   const [activeLayer, setActiveLayer] = useState('frost');
   const [selectedDistrict, setSelectedDistrict] = useState('East Khasi Hills');
-  const selectedClimate = climateData.find(d => d.district === selectedDistrict);
+
+  // Same shape as climateData (waterClass untouched) but temp/rainfall/frost
+  // fields come from the admin-editable yearly datasets when available.
+  const climateDataLive = climateData.map(d => {
+    const r = latestByDistrict(rainfallYearly, d.district);
+    const t = latestByDistrict(temperatureYearly, d.district);
+    return {
+      ...d,
+      temp:       (t && t.meanTemperature)  || d.temp,
+      rainfall:   (r && r.annualRainfallMm) || d.rainfall,
+      frostDays:  (t && t.frostRiskDays) ?? d.frostDays,
+      frostLevel: (t && t.frostRiskLevel)  || d.frostLevel,
+    };
+  });
+
+  const selectedClimate = climateDataLive.find(d => d.district === selectedDistrict);
 
   const colorFn = (feature) => {
-    const d = climateData.find(c => c.district === feature.properties.district);
+    const d = climateDataLive.find(c => c.district === feature.properties.district);
     if (!d) return '#ccc';
     if (activeLayer === 'frost') return getFrostColor(d.frostLevel);
     if (activeLayer === 'rainfall') {
@@ -53,7 +70,7 @@ export default function ClimateRisk() {
   };
 
   const popupFn = (feature) => {
-    const d = climateData.find(c => c.district === feature.properties.district);
+    const d = climateDataLive.find(c => c.district === feature.properties.district);
     const p = feature.properties;
     if (!d) return `<div class="district-popup"><h3>${p.district}</h3></div>`;
     return `
@@ -134,7 +151,7 @@ export default function ClimateRisk() {
               <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#C62828', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 6 }}>District Climate Profile</div>
 
               <div style={{ maxHeight: 240, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3, paddingRight: 2 }}>
-                {[...climateData].sort((a, b) => a.frostDays - b.frostDays).map(d => (
+                {[...climateDataLive].sort((a, b) => a.frostDays - b.frostDays).map(d => (
                   <div key={d.district}
                     onClick={() => setSelectedDistrict(d.district)}
                     style={{
@@ -204,12 +221,12 @@ export default function ClimateRisk() {
               <h3 style={{ fontFamily: 'var(--font-heading)', color: '#C62828', marginBottom: 4 }}>Frost Risk Days per Year</h3>
               <p className="text-muted text-sm" style={{ marginBottom: 20 }}>Number of frost events per year by district</p>
               <ResponsiveContainer width="100%" height={280}>
-                <BarChart data={climateData} margin={{ top: 5, right: 10, bottom: 75, left: 25 }}>
+                <BarChart data={climateDataLive} margin={{ top: 5, right: 10, bottom: 75, left: 25 }}>
                   <XAxis dataKey="district" angle={-35} textAnchor="end" interval={0} tick={{ fontSize: 10 }} label={{ value: 'District', position: 'insideBottom', offset: -20, style: { fontSize: 11, fill: '#666' } }} />
                   <YAxis tick={{ fontSize: 11 }} label={{ value: 'Frost Risk Days / Year', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fontSize: 11, fill: '#666' } }} />
                   <Tooltip formatter={(v) => [`${v} days/year`, 'Frost Risk Days']} />
                   <Bar dataKey="frostDays" name="Frost Risk Days" radius={[4, 4, 0, 0]}>
-                    {climateData.map(d => <Cell key={d.district} fill={getFrostColor(d.frostLevel)} />)}
+                    {climateDataLive.map(d => <Cell key={d.district} fill={getFrostColor(d.frostLevel)} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
@@ -220,12 +237,12 @@ export default function ClimateRisk() {
               <h3 style={{ fontFamily: 'var(--font-heading)', color: '#C62828', marginBottom: 4 }}>Annual Rainfall by District</h3>
               <p className="text-muted text-sm" style={{ marginBottom: 20 }}>Total annual precipitation (mm)</p>
               <ResponsiveContainer width="100%" height={280}>
-                <BarChart data={[...climateData].sort((a, b) => b.rainfall - a.rainfall)} margin={{ top: 5, right: 10, bottom: 75, left: 30 }}>
+                <BarChart data={[...climateDataLive].sort((a, b) => b.rainfall - a.rainfall)} margin={{ top: 5, right: 10, bottom: 75, left: 30 }}>
                   <XAxis dataKey="district" angle={-35} textAnchor="end" interval={0} tick={{ fontSize: 10 }} label={{ value: 'District', position: 'insideBottom', offset: -20, style: { fontSize: 11, fill: '#666' } }} />
                   <YAxis tick={{ fontSize: 11 }} label={{ value: 'Annual Rainfall (mm)', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fontSize: 11, fill: '#666' } }} />
                   <Tooltip formatter={(v) => [`${v.toLocaleString()} mm`]} />
                   <Bar dataKey="rainfall" name="Rainfall (mm)" radius={[4, 4, 0, 0]}>
-                    {[...climateData].sort((a, b) => b.rainfall - a.rainfall).map(d => (
+                    {[...climateDataLive].sort((a, b) => b.rainfall - a.rainfall).map(d => (
                       <Cell key={d.district} fill={d.rainfall >= 3000 ? '#0D47A1' : d.rainfall >= 2500 ? '#1976D2' : '#64B5F6'} />
                     ))}
                   </Bar>
@@ -279,7 +296,7 @@ export default function ClimateRisk() {
                 </tr>
               </thead>
               <tbody>
-                {climateData.map(d => (
+                {climateDataLive.map(d => (
                   <tr key={d.district}>
                     <td style={{ fontWeight: 600 }}>{d.district}</td>
                     <td>{d.temp}°C</td>

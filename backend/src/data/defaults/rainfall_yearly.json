@@ -1,0 +1,14 @@
+[
+  { "district": "East Khasi Hills",         "year": 2026, "annualRainfallMm": 2380, "rainfallAdequacy": "Adequate" },
+  { "district": "West Khasi Hills",         "year": 2026, "annualRainfallMm": 3200, "rainfallAdequacy": "Abundant" },
+  { "district": "West Jaintia Hills",       "year": 2026, "annualRainfallMm": 2600, "rainfallAdequacy": "Adequate" },
+  { "district": "South West Khasi Hills",   "year": 2026, "annualRainfallMm": 1950, "rainfallAdequacy": "Deficient" },
+  { "district": "Eastern West Khasi Hills", "year": 2026, "annualRainfallMm": 2100, "rainfallAdequacy": "Adequate" },
+  { "district": "East Jaintia Hills",       "year": 2026, "annualRainfallMm": 1780, "rainfallAdequacy": "Deficient" },
+  { "district": "Ri Bhoi",                  "year": 2026, "annualRainfallMm": 1850, "rainfallAdequacy": "Deficient" },
+  { "district": "North Garo Hills",         "year": 2026, "annualRainfallMm": 2150, "rainfallAdequacy": "Adequate" },
+  { "district": "East Garo Hills",          "year": 2026, "annualRainfallMm": 2050, "rainfallAdequacy": "Adequate" },
+  { "district": "West Garo Hills",          "year": 2026, "annualRainfallMm": 2800, "rainfallAdequacy": "Adequate" },
+  { "district": "South Garo Hills",         "year": 2026, "annualRainfallMm": 2100, "rainfallAdequacy": "Adequate" },
+  { "district": "South West Garo Hills",    "year": 2026, "annualRainfallMm": 1950, "rainfallAdequacy": "Deficient" }
+]

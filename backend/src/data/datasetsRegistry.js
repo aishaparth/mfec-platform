@@ -12,6 +12,15 @@ const KEYS = [
   'active_farmers',
   'dropout_farmers',
   'groundwater_stations',
+  'groundwater_readings',
+  'rainfall_yearly',
+  'temperature_yearly',
+  'climate_other_yearly',
+  'ndvi_yearly',
+  'ndwi_yearly',
+  'lulc_yearly',
+  'land_other_yearly',
+  'geo_layers',
 ];
 
 module.exports = { KEYS };

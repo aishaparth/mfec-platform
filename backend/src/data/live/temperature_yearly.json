@@ -1,0 +1,14 @@
+[
+  { "district": "East Khasi Hills",         "year": 2026, "meanTemperature": 17.2, "maxTemperature": 22.7, "minTemperature": 7.2,  "frostRiskDays": 12, "frostRiskLevel": "High" },
+  { "district": "West Khasi Hills",         "year": 2026, "meanTemperature": 16.8, "maxTemperature": 22.3, "minTemperature": 6.8,  "frostRiskDays": 8,  "frostRiskLevel": "Medium" },
+  { "district": "West Jaintia Hills",       "year": 2026, "meanTemperature": 18.5, "maxTemperature": 24.0, "minTemperature": 8.5,  "frostRiskDays": 5,  "frostRiskLevel": "Medium" },
+  { "district": "South West Khasi Hills",   "year": 2026, "meanTemperature": 20.1, "maxTemperature": 25.6, "minTemperature": 10.1, "frostRiskDays": 2,  "frostRiskLevel": "Low" },
+  { "district": "Eastern West Khasi Hills", "year": 2026, "meanTemperature": 19.2, "maxTemperature": 24.7, "minTemperature": 9.2,  "frostRiskDays": 3,  "frostRiskLevel": "Low" },
+  { "district": "East Jaintia Hills",       "year": 2026, "meanTemperature": 21.5, "maxTemperature": 27.0, "minTemperature": 11.5, "frostRiskDays": 1,  "frostRiskLevel": "Minimal" },
+  { "district": "Ri Bhoi",                  "year": 2026, "meanTemperature": 22.3, "maxTemperature": 27.8, "minTemperature": 12.3, "frostRiskDays": 0,  "frostRiskLevel": "None" },
+  { "district": "North Garo Hills",         "year": 2026, "meanTemperature": 23.8, "maxTemperature": 29.3, "minTemperature": 13.8, "frostRiskDays": 0,  "frostRiskLevel": "None" },
+  { "district": "East Garo Hills",          "year": 2026, "meanTemperature": 24.5, "maxTemperature": 30.0, "minTemperature": 14.5, "frostRiskDays": 0,  "frostRiskLevel": "None" },
+  { "district": "West Garo Hills",          "year": 2026, "meanTemperature": 25.1, "maxTemperature": 30.6, "minTemperature": 15.1, "frostRiskDays": 0,  "frostRiskLevel": "None" },
+  { "district": "South Garo Hills",         "year": 2026, "meanTemperature": 26.2, "maxTemperature": 31.7, "minTemperature": 16.2, "frostRiskDays": 0,  "frostRiskLevel": "None" },
+  { "district": "South West Garo Hills",    "year": 2026, "meanTemperature": 25.8, "maxTemperature": 31.3, "minTemperature": 15.8, "frostRiskDays": 0,  "frostRiskLevel": "None" }
+]

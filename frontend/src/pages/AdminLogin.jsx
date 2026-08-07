@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -10,6 +10,10 @@ export default function AdminLogin() {
   const [error,    setError]    = useState('');
   const [loading,  setLoading]  = useState(false);
   const [showPass, setShowPass] = useState(false);
+  const [expiredNotice] = useState(() => !!sessionStorage.getItem('mfec_session_expired_flag'));
+  useEffect(() => {
+    sessionStorage.removeItem('mfec_session_expired_flag');
+  }, []);
 
   if (session) {
     return <Navigate to={session.role === 'admin' ? '/admin/dashboard' : '/'} replace />;
@@ -53,6 +57,12 @@ export default function AdminLogin() {
 
         {/* Card */}
         <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: 20, padding: '32px', backdropFilter: 'blur(20px)' }}>
+
+          {expiredNotice && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 12px', background: 'rgba(249,168,37,0.12)', border: '1px solid rgba(249,168,37,0.3)', borderRadius: 8, marginBottom: 20 }}>
+              <span style={{ color: '#F9A825', fontSize: '0.8rem' }}>⏱ Your session expired — please sign in again.</span>
+            </div>
+          )}
 
           {/* Role info chips */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 24 }}>

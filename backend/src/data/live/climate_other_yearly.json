@@ -1,0 +1,6 @@
+[
+  { "district": "East Khasi Hills",   "year": 2026, "metric": "growingDegreeDays",  "value": "2850", "unit": "GDD",   "notes": "WorldClim v2.1, IMD Shillong Station" },
+  { "district": "East Khasi Hills",   "year": 2026, "metric": "chillHoursPerYear",  "value": "1420", "unit": "hours", "notes": "" },
+  { "district": "West Khasi Hills",   "year": 2026, "metric": "growingDegreeDays",  "value": "3120", "unit": "GDD",   "notes": "WorldClim v2.1, IMD Nongstoin Station" },
+  { "district": "West Khasi Hills",   "year": 2026, "metric": "chillHoursPerYear",  "value": "1180", "unit": "hours", "notes": "" }
+]

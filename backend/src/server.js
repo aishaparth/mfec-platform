@@ -9,6 +9,7 @@ const cropHealthRoutes = require('./routes/crophealth');
 const waterRoutes = require('./routes/water');
 const authRoutes = require('./routes/auth');
 const datasetsRoutes = require('./routes/datasets');
+const geoLayersRoutes = require('./routes/geoLayers');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -23,6 +24,7 @@ app.use('/api/crophealth', cropHealthRoutes);
 app.use('/api/water', waterRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/datasets', datasetsRoutes);
+app.use('/api/geo-layers', geoLayersRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({

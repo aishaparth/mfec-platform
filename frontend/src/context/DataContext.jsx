@@ -19,6 +19,14 @@ const FIELD_TO_KEY = {
   activeFarmers:       'active_farmers',
   dropoutFarmers:      'dropout_farmers',
   groundwaterStations: 'groundwater_stations',
+  groundwaterReadings: 'groundwater_readings',
+  rainfallYearly:      'rainfall_yearly',
+  temperatureYearly:   'temperature_yearly',
+  climateOtherYearly:  'climate_other_yearly',
+  ndviYearly:          'ndvi_yearly',
+  ndwiYearly:          'ndwi_yearly',
+  lulcYearly:          'lulc_yearly',
+  landOtherYearly:     'land_other_yearly',
 };
 
 const EMPTY_STATE = {
@@ -26,6 +34,9 @@ const EMPTY_STATE = {
   seedSources: [], cropSubstitution: [], districtStats: [], blockLevel: [],
   winemakers: [], scenarioScores: { baseline: {}, ssp126: {}, ssp585: {} },
   activeFarmers: [], dropoutFarmers: [], groundwaterStations: [],
+  groundwaterReadings: [], rainfallYearly: [], temperatureYearly: [],
+  climateOtherYearly: [], ndviYearly: [], ndwiYearly: [], lulcYearly: [],
+  landOtherYearly: [],
 };
 
 export function DataProvider({ children }) {
@@ -33,6 +44,21 @@ export function DataProvider({ children }) {
   const [state, setState] = useState(EMPTY_STATE);
   const [lastUpdated, setLastUpdated] = useState({});
   const [loading, setLoading] = useState(true);
+
+  // isStale lets a caller discard a response that arrives after its effect
+  // was cleaned up (e.g. React 18 StrictMode's dev-only double-invoke of
+  // effects on mount, or a fast session change mid-request).
+  const fetchAll = useCallback((isStale = () => false) => {
+    return client.get('/api/datasets').then(res => {
+      if (isStale()) return;
+      const byField = { ...EMPTY_STATE };
+      Object.entries(FIELD_TO_KEY).forEach(([field, key]) => {
+        if (res.data.data[key] !== undefined) byField[field] = res.data.data[key];
+      });
+      setState(byField);
+      setLastUpdated(res.data.meta?.lastUpdated || {});
+    });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -43,18 +69,14 @@ export function DataProvider({ children }) {
       return undefined;
     }
     setLoading(true);
-    client.get('/api/datasets').then(res => {
-      if (cancelled) return;
-      const byField = { ...EMPTY_STATE };
-      Object.entries(FIELD_TO_KEY).forEach(([field, key]) => {
-        if (res.data.data[key] !== undefined) byField[field] = res.data.data[key];
-      });
-      setState(byField);
-      setLastUpdated(res.data.meta?.lastUpdated || {});
-      setLoading(false);
-    }).catch(() => { if (!cancelled) setLoading(false); });
+    fetchAll(() => cancelled).catch(() => {}).finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [session?.token]);
+  }, [session?.token, fetchAll]);
+
+  // Re-fetches all datasets — needed after a side-channel write that bypasses
+  // update()/reset(), e.g. an NDVI/NDWI/LULC GeoJSON upload syncing its
+  // matching tabular dataset on the backend.
+  const refreshDatasets = useCallback(() => fetchAll().catch(() => {}), [fetchAll]);
 
   const update = useCallback(async (field, data) => {
     const key = FIELD_TO_KEY[field];
@@ -104,6 +126,7 @@ export function DataProvider({ children }) {
     PROGRAMME_TOTALS,
     lastUpdated,
     loading,
+    refreshDatasets,
 
     setSuitabilityData:  (d) => update('suitabilityData', d),
     setDropoutReasons:   (d) => update('dropoutReasons', d),
@@ -118,6 +141,14 @@ export function DataProvider({ children }) {
     setActiveFarmers:    (d) => update('activeFarmers', d),
     setDropoutFarmers:   (d) => update('dropoutFarmers', d),
     setGroundwaterStations: (d) => update('groundwaterStations', d),
+    setGroundwaterReadings: (d) => update('groundwaterReadings', d),
+    setRainfallYearly:      (d) => update('rainfallYearly', d),
+    setTemperatureYearly:   (d) => update('temperatureYearly', d),
+    setClimateOtherYearly:  (d) => update('climateOtherYearly', d),
+    setNdviYearly:          (d) => update('ndviYearly', d),
+    setNdwiYearly:          (d) => update('ndwiYearly', d),
+    setLulcYearly:          (d) => update('lulcYearly', d),
+    setLandOtherYearly:     (d) => update('landOtherYearly', d),
 
     resetSuitabilityData:  () => reset('suitabilityData'),
     resetDropoutReasons:   () => reset('dropoutReasons'),
@@ -132,6 +163,14 @@ export function DataProvider({ children }) {
     resetActiveFarmers:    () => reset('activeFarmers'),
     resetDropoutFarmers:   () => reset('dropoutFarmers'),
     resetGroundwaterStations: () => reset('groundwaterStations'),
+    resetGroundwaterReadings: () => reset('groundwaterReadings'),
+    resetRainfallYearly:      () => reset('rainfallYearly'),
+    resetTemperatureYearly:   () => reset('temperatureYearly'),
+    resetClimateOtherYearly:  () => reset('climateOtherYearly'),
+    resetNdviYearly:          () => reset('ndviYearly'),
+    resetNdwiYearly:          () => reset('ndwiYearly'),
+    resetLulcYearly:          () => reset('lulcYearly'),
+    resetLandOtherYearly:     () => reset('landOtherYearly'),
   };
 
   return <DataContext.Provider value={ctx}>{children}</DataContext.Provider>;
@@ -139,6 +178,23 @@ export function DataProvider({ children }) {
 
 export function useData() {
   return useContext(DataContext);
+}
+
+// Yearly-history helpers — every "yearly" dataset is a flat array of
+// { district, year, ...fields }; public pages want "the current value",
+// which is just the highest-year row for that district.
+export function latestByDistrict(rows, district) {
+  const matches = (Array.isArray(rows) ? rows : []).filter(r => r.district === district);
+  if (!matches.length) return null;
+  return matches.reduce((a, b) => (b.year > a.year ? b : a));
+}
+
+export function latestYearRows(rows) {
+  const byDistrict = {};
+  (Array.isArray(rows) ? rows : []).forEach(r => {
+    if (!byDistrict[r.district] || r.year > byDistrict[r.district].year) byDistrict[r.district] = r;
+  });
+  return Object.values(byDistrict);
 }
 
 // CSV helpers exported for AdminDashboard

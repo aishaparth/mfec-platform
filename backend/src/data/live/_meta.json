@@ -1,3 +1,7 @@
 {
-  "lastUpdated": {}
+  "lastUpdated": {
+    "dropout_reasons": "2026-07-31T09:31:33.672Z",
+    "geo_layers": "2026-08-04T04:43:37.961Z",
+    "ndvi_yearly": "2026-08-04T04:43:38.070Z"
+  }
 }

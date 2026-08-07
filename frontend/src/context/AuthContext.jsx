@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import client from '../api/client';
 
 const SESSION_KEY = 'mfec_auth_session';
@@ -10,6 +10,15 @@ export function AuthProvider({ children }) {
     try { return JSON.parse(sessionStorage.getItem(SESSION_KEY)) || null; }
     catch { return null; }
   });
+
+  // Fired by the API client on a 401 (expired/invalid token) — drop the
+  // stale session so ProtectedRoute sends the user back to /login instead of
+  // every page silently showing empty data.
+  useEffect(() => {
+    const onExpired = () => setSession(null);
+    window.addEventListener('mfec:session-expired', onExpired);
+    return () => window.removeEventListener('mfec:session-expired', onExpired);
+  }, []);
 
   const login = useCallback(async (username, password) => {
     try {

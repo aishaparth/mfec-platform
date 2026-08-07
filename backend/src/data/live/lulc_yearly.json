@@ -1,0 +1,14 @@
+[
+  { "district": "East Khasi Hills",         "year": 2026, "evergreenForestPct": 66.3, "shrublandPct": 21.3, "builtupPct": 9.0, "croplandPct": 2.9,  "otherPct": 0.5, "buckwheatCoverHa": 5310 },
+  { "district": "West Khasi Hills",         "year": 2026, "evergreenForestPct": 81.2, "shrublandPct": 15.8, "builtupPct": 2.7, "croplandPct": 0.1,  "otherPct": 0.2, "buckwheatCoverHa": 170 },
+  { "district": "West Jaintia Hills",       "year": 2026, "evergreenForestPct": 65.7, "shrublandPct": 25.6, "builtupPct": 7.2, "croplandPct": 0.9,  "otherPct": 0.6, "buckwheatCoverHa": 1040 },
+  { "district": "South West Khasi Hills",   "year": 2026, "evergreenForestPct": 73.6, "shrublandPct": 20.7, "builtupPct": 4.1, "croplandPct": 1.1,  "otherPct": 0.5, "buckwheatCoverHa": 940 },
+  { "district": "Eastern West Khasi Hills", "year": 2026, "evergreenForestPct": 67.4, "shrublandPct": 26.5, "builtupPct": 5.3, "croplandPct": 0.6,  "otherPct": 0.2, "buckwheatCoverHa": 500 },
+  { "district": "East Jaintia Hills",       "year": 2026, "evergreenForestPct": 68.7, "shrublandPct": 27.1, "builtupPct": 3.4, "croplandPct": 0.4,  "otherPct": 0.4, "buckwheatCoverHa": 530 },
+  { "district": "Ri Bhoi",                  "year": 2026, "evergreenForestPct": 85.3, "shrublandPct": 8.0,  "builtupPct": 4.7, "croplandPct": 1.3,  "otherPct": 0.7, "buckwheatCoverHa": 460 },
+  { "district": "North Garo Hills",         "year": 2026, "evergreenForestPct": 84.9, "shrublandPct": 4.8,  "builtupPct": 6.3, "croplandPct": 3.6,  "otherPct": 0.4, "buckwheatCoverHa": 190 },
+  { "district": "East Garo Hills",          "year": 2026, "evergreenForestPct": 91.8, "shrublandPct": 3.8,  "builtupPct": 3.3, "croplandPct": 0.7,  "otherPct": 0.4, "buckwheatCoverHa": 70 },
+  { "district": "West Garo Hills",          "year": 2026, "evergreenForestPct": 85.1, "shrublandPct": 3.1,  "builtupPct": 4.9, "croplandPct": 6.4,  "otherPct": 0.5, "buckwheatCoverHa": 350 },
+  { "district": "South Garo Hills",         "year": 2026, "evergreenForestPct": 92.7, "shrublandPct": 2.2,  "builtupPct": 2.3, "croplandPct": 1.9,  "otherPct": 0.9, "buckwheatCoverHa": 190 },
+  { "district": "South West Garo Hills",    "year": 2026, "evergreenForestPct": 79.3, "shrublandPct": 2.4,  "builtupPct": 4.1, "croplandPct": 13.7, "otherPct": 0.5, "buckwheatCoverHa": 100 }
+]

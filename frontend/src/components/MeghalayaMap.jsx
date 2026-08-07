@@ -8,8 +8,26 @@ import {
   styleState, styleVillage, styleRoad, onEachVillage, onEachRoad,
   styleCropPresencePoint, cropPresencePopup,
   styleGroundwaterPoint, groundwaterPopup, GROUNDWATER_LEGEND,
+  styleUploadedLayer, uploadedLayerPopup,
   OverlayLegendTracker, LegendBox, BUCKWHEAT_CROP_LEGEND, WINE_CROP_LEGEND,
 } from './mapOverlays';
+import { useGeoLayers } from '../hooks/useGeoLayers';
+
+const UPLOADED_LAYER_ICON = { river: '🏞', lake: '🌊', ndvi: '🌿', ndwi: '💧', lulc: '🗺' };
+
+// Renders one admin-uploaded layer (river/lake/NDVI/NDWI/LULC) as a toggleable
+// overlay. A small subcomponent so each layer gets its own stable useGeoJSON()
+// hook call (the number of layers varies, so this can't be a hook call in a loop).
+function UploadedGeoLayerOverlay({ layer, layerType }) {
+  const geo = useGeoJSON(`/api/geo-layers/${layer.id}/file`);
+  if (!geo) return null;
+  const onEachFeature = (feature, lyr) => lyr.bindPopup(uploadedLayerPopup(feature), { maxWidth: 280, className: 'mfec-popup' });
+  return (
+    <LayersControl.Overlay name={`${UPLOADED_LAYER_ICON[layerType] || '📍'} ${layer.label}`}>
+      <GeoJSON key={layer.id} data={geo} style={styleUploadedLayer(layerType)} onEachFeature={onEachFeature} />
+    </LayersControl.Overlay>
+  );
+}
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -57,6 +75,11 @@ export default function MeghalayaMap({
   const villages  = useGeoJSON('/geojson/villages.json');
   const roads     = useGeoJSON('/geojson/roads.json');
   const cropGeo   = useGeoJSON(cropPresence ? `/geojson/${cropPresence}_crop_presence.json` : null);
+  const { layers: riverLayers } = useGeoLayers('river');
+  const { layers: lakeLayers }  = useGeoLayers('lake');
+  const { layers: ndviLayers }  = useGeoLayers('ndvi');
+  const { layers: ndwiLayers }  = useGeoLayers('ndwi');
+  const { layers: lulcLayers }  = useGeoLayers('lulc');
   const [activeOverlays, setActiveOverlays] = useState(new Set());
 
   const districtKey = colorFn ? colorFn.toString().slice(0, 60) : 'default';
@@ -178,6 +201,11 @@ export default function MeghalayaMap({
                 </LayerGroup>
               </LayersControl.Overlay>
             )}
+            {riverLayers.map(l => <UploadedGeoLayerOverlay key={l.id} layer={l} layerType="river" />)}
+            {lakeLayers.map(l => <UploadedGeoLayerOverlay key={l.id} layer={l} layerType="lake" />)}
+            {ndviLayers.map(l => <UploadedGeoLayerOverlay key={l.id} layer={l} layerType="ndvi" />)}
+            {ndwiLayers.map(l => <UploadedGeoLayerOverlay key={l.id} layer={l} layerType="ndwi" />)}
+            {lulcLayers.map(l => <UploadedGeoLayerOverlay key={l.id} layer={l} layerType="lulc" />)}
           </LayersControl>
         ) : (
           <TileLayer url={tile.url} attribution={tile.attribution} maxZoom={18} />

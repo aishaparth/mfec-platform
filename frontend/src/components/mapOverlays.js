@@ -204,6 +204,29 @@ export function groundwaterPopup(feature) {
   </div>`;
 }
 
+// ── Admin-uploaded GeoJSON layers (river / lake / NDVI / NDWI / LULC maps) ───
+// Arbitrary admin-uploaded files — no fixed properties schema, so style/popup
+// stay generic rather than reading specific field names.
+const UPLOADED_LAYER_STYLE = {
+  river: { fill: false, weight: 2.2, color: '#0288D1', opacity: 0.9 },
+  lake:  { fillColor: '#4FC3F7', fillOpacity: 0.45, weight: 1.2, color: '#0288D1', opacity: 0.9 },
+  ndvi:  { fillColor: '#2E7D32', fillOpacity: 0.5,  weight: 1,   color: '#1B5E20', opacity: 0.85 },
+  ndwi:  { fillColor: '#00897B', fillOpacity: 0.5,  weight: 1,   color: '#00695C', opacity: 0.85 },
+  lulc:  { fillColor: '#9E7B4F', fillOpacity: 0.5,  weight: 1,   color: '#6D4C25', opacity: 0.85 },
+};
+export function styleUploadedLayer(layerType) {
+  const s = UPLOADED_LAYER_STYLE[layerType] || UPLOADED_LAYER_STYLE.river;
+  return () => s;
+}
+export function uploadedLayerPopup(feature) {
+  const props = feature.properties || {};
+  const entries = Object.entries(props);
+  const name = props.name || props.label || props.NAME || 'Feature';
+  if (!entries.length) return `<div class="district-popup"><h3>${name}</h3></div>`;
+  const rows = entries.map(([k, v]) => `<div class="popup-row"><span class="popup-label">${k}</span><span class="popup-val">${v}</span></div>`).join('');
+  return `<div class="district-popup"><h3>${name}</h3>${rows}</div>`;
+}
+
 // Layer name (matches the `name` prop on <LayersControl.Overlay>) → its legend
 export const OVERLAY_LEGENDS = {
   '🗺 Blocks':                   { title: 'Blocks',                 items: BLOCK_LEGEND },

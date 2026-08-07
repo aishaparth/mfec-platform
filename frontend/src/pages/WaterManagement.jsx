@@ -2,20 +2,28 @@ import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, ComposedChart, Line, Legend, CartesianGrid, ReferenceLine } from 'recharts';
 import MeghalayaMap from '../components/MeghalayaMap';
 import { waterData, getWaterColor } from '../data/districtData';
-import { useData } from '../context/DataContext';
+import { useData, latestByDistrict } from '../context/DataContext';
 import { GROUNDWATER_AGENCY_COLORS } from '../components/mapOverlays';
 
 export default function WaterManagement() {
-  const { groundwaterStations } = useData();
+  const { groundwaterStations, rainfallYearly } = useData();
   const [selectedDistrict, setSelectedDistrict] = useState('West Khasi Hills');
-  const selectedWater = waterData.find(d => d.district === selectedDistrict);
+
+  // Same shape as waterData (CWR/waterClass/irrigation/adequacy untouched) but
+  // `rainfall` comes from the admin-editable yearly dataset when available.
+  const waterDataLive = waterData.map(d => {
+    const y = latestByDistrict(rainfallYearly, d.district);
+    return { ...d, rainfall: (y && y.annualRainfallMm) || d.rainfall };
+  });
+
+  const selectedWater = waterDataLive.find(d => d.district === selectedDistrict);
 
   const gwStations = Array.isArray(groundwaterStations) ? groundwaterStations : [];
   const gwCGWB = gwStations.filter(g => g.agency === 'CGWB').length;
   const gwTelemetric = gwStations.filter(g => g.telemetric).length;
   const gwDistrictsCovered = new Set(gwStations.map(g => g.district)).size;
 
-  const chartData = waterData.map(d => ({
+  const chartData = waterDataLive.map(d => ({
     district: d.district.split(' ').slice(-2).join(' '),
     fullDistrict: d.district,
     rainfall: d.rainfall,
@@ -27,12 +35,12 @@ export default function WaterManagement() {
   })).sort((a, b) => b.rainfall - a.rainfall);
 
   const colorFn = (feature) => {
-    const d = waterData.find(w => w.district === feature.properties.district);
+    const d = waterDataLive.find(w => w.district === feature.properties.district);
     return d ? getWaterColor(d.waterClass) : '#ccc';
   };
 
   const popupFn = (feature) => {
-    const d = waterData.find(w => w.district === feature.properties.district);
+    const d = waterDataLive.find(w => w.district === feature.properties.district);
     const p = feature.properties;
     if (!d) return `<div class="district-popup"><h3>${p.district}</h3></div>`;
     return `
@@ -119,7 +127,7 @@ export default function WaterManagement() {
               <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#1565C0', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 6 }}>District Water Profile</div>
 
               <div style={{ maxHeight: 240, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3, paddingRight: 2 }}>
-                {[...waterData].sort((a, b) => b.rainfall - a.rainfall).map(d => (
+                {[...waterDataLive].sort((a, b) => b.rainfall - a.rainfall).map(d => (
                   <div key={d.district}
                     onClick={() => setSelectedDistrict(d.district)}
                     style={{
@@ -319,7 +327,7 @@ export default function WaterManagement() {
                 </tr>
               </thead>
               <tbody>
-                {[...waterData].sort((a, b) => b.rainfall - a.rainfall).map(d => (
+                {[...waterDataLive].sort((a, b) => b.rainfall - a.rainfall).map(d => (
                   <tr key={d.district}>
                     <td style={{ fontWeight: 600 }}>{d.district}</td>
                     <td style={{ fontWeight: 700, color: '#1565C0' }}>{d.rainfall.toLocaleString()} mm</td>
