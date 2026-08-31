@@ -1,0 +1,53 @@
+[
+  {
+    "crop": "buckwheat",
+    "method": "formula",
+    "aucScore": null,
+    "presencePoints": 53,
+    "backgroundPoints": 2000,
+    "predictorImportance": [
+      {
+        "predictor": "cwsi",
+        "importance": 0.0555,
+        "importancePct": 42.2
+      },
+      {
+        "predictor": "elevation",
+        "importance": 0.0438,
+        "importancePct": 33.4
+      },
+      {
+        "predictor": "ndwi",
+        "importance": 0.0176,
+        "importancePct": 13.4
+      },
+      {
+        "predictor": "lulc",
+        "importance": 0.0084,
+        "importancePct": 6.4
+      },
+      {
+        "predictor": "ndvi",
+        "importance": 0.0042,
+        "importancePct": 3.2
+      },
+      {
+        "predictor": "slope",
+        "importance": 0.0016,
+        "importancePct": 1.2
+      },
+      {
+        "predictor": "aspect_cos",
+        "importance": 0.0002,
+        "importancePct": 0.1
+      },
+      {
+        "predictor": "aspect_sin",
+        "importance": 0.0001,
+        "importancePct": 0.1
+      }
+    ],
+    "groundTruthHitRate": 64.2,
+    "ground_truth_note": "64.2% of real presence points score High/Medium-High (>=66) under the fitted model — a sanity check the model recovers its own training data, not an independent validation set."
+  }
+]

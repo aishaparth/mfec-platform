@@ -29,37 +29,38 @@ export const climateData = [
   { district: 'South West Garo Hills',    temp: 25.8, rainfall: 1950, frostDays: 0,  frostLevel: 'None',    waterClass: 'Medium' },
 ];
 
-// ── Crop Health Data (Sentinel-2 · Rabi 2025) ─────────────────────────────
-// Fields to fill from real analysis:
-//   ndvi               – Sentinel-2 derived NDVI (0–1)
-//   ndviClass          – 'Very High' | 'High' | 'Medium' | 'Low'
-//   ndwi               – Sentinel-2 derived NDWI (0–1)
-//   moistureStress     – 'None' | 'Low' | 'Medium' | 'High'
-//   healthStatus       – 'Excellent' | 'Good' | 'Fair' | 'Poor'
-//   anomalyFlag        – true if NDVI anomaly detected vs previous season
-//   buckwheatCoverHa   – buckwheat cultivation area in hectares (LULC classification)
-//   vegetationCoverPct – % vegetation cover in the district
-//   season             – acquisition season label
-//   sentinelDate       – image source & date label
-//   prevSeasonNDVI     – NDVI from previous season (Oct 2025 Rabi, for trend comparison)
+// ── Crop Health Data — NDVI and NDWI are both real (GEE-derived) ──────────
+// ndvi/ndviClass/healthStatus/vegetationCoverPct are computed from the real
+// raster data/NDVI/Meghalaya_NDVI_MAP_250m.tif (a GEE composite, x0.0001
+// scale factor applied) via backend/scripts/compute_zonal_stats.py.
 //
-//   Source: MODIS/061/MOD13Q1 · 250 m · 16-day composites · Median Jan 01 – Jun 22, 2026
-//   GEE script: NDVI_2026_JSfile.txt · Scale factor: ×0.0001
-//   Jan–Feb values (dry/winter) pull median lower vs Oct peak; May–Jun monsoon onset raises it.
-//   Garo Hills benefit from earlier monsoon arrival relative to Oct Rabi snapshot.
+// ndwi/moistureStress are also real, but NDWI.tif (data/NDWI/NDWI/NDWI.tif)
+// is a pre-classified 4-class water-stress raster, not a continuous index —
+// there is no real continuous NDWI band. `ndwi` here is a transparent
+// class-weighted proxy computed from the real class percentages (see
+// weighted_ndwi_index() in compute_zonal_stats.py), which is why it reads
+// negative (Meghalaya's real class distribution is dry-land/low-moisture
+// dominant) rather than the old placeholder's arbitrary positive range.
+//
+// See backend/src/data/live/terrain_stats.json for both source zonal values
+// and backend/src/data/derive.js for the classification thresholds.
+//
+// buckwheatCoverHa remains the original estimate pending real crop-presence/
+// LULC-class-name data. anomalyFlag/prevSeasonNDVI are not derivable from a
+// single raster snapshot (no second time-period composite to compare against).
 export const ndviData = [
-  { district: 'East Khasi Hills',         ndvi: 0.69, ndviClass: 'High',      ndwi: 0.25, moistureStress: 'Low',    healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa: 5310, vegetationCoverPct: 69, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.71 },
-  { district: 'West Khasi Hills',         ndvi: 0.72, ndviClass: 'Very High', ndwi: 0.30, moistureStress: 'None',   healthStatus: 'Excellent', anomalyFlag: false, buckwheatCoverHa:  170, vegetationCoverPct: 72, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.74 },
-  { district: 'West Jaintia Hills',       ndvi: 0.65, ndviClass: 'High',      ndwi: 0.21, moistureStress: 'Low',    healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa: 1040, vegetationCoverPct: 65, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.68 },
-  { district: 'South West Khasi Hills',   ndvi: 0.62, ndviClass: 'High',      ndwi: 0.17, moistureStress: 'Low',    healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  940, vegetationCoverPct: 62, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.63 },
-  { district: 'Eastern West Khasi Hills', ndvi: 0.63, ndviClass: 'High',      ndwi: 0.19, moistureStress: 'Low',    healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  500, vegetationCoverPct: 63, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.65 },
-  { district: 'East Jaintia Hills',       ndvi: 0.58, ndviClass: 'Medium',    ndwi: 0.13, moistureStress: 'Medium', healthStatus: 'Fair',      anomalyFlag: false, buckwheatCoverHa:  530, vegetationCoverPct: 58, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.58 },
-  { district: 'Ri Bhoi',                  ndvi: 0.57, ndviClass: 'Medium',    ndwi: 0.12, moistureStress: 'Medium', healthStatus: 'Fair',      anomalyFlag: false, buckwheatCoverHa:  460, vegetationCoverPct: 57, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.55 },
-  { district: 'North Garo Hills',         ndvi: 0.59, ndviClass: 'Medium',    ndwi: 0.15, moistureStress: 'Medium', healthStatus: 'Fair',      anomalyFlag: false, buckwheatCoverHa:  190, vegetationCoverPct: 59, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.60 },
-  { district: 'East Garo Hills',          ndvi: 0.52, ndviClass: 'Medium',    ndwi: 0.10, moistureStress: 'Medium', healthStatus: 'Fair',      anomalyFlag: true,  buckwheatCoverHa:   70, vegetationCoverPct: 52, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.53 },
-  { district: 'West Garo Hills',          ndvi: 0.55, ndviClass: 'Medium',    ndwi: 0.12, moistureStress: 'Medium', healthStatus: 'Fair',      anomalyFlag: false, buckwheatCoverHa:  350, vegetationCoverPct: 55, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.56 },
-  { district: 'South Garo Hills',         ndvi: 0.50, ndviClass: 'Medium',    ndwi: 0.08, moistureStress: 'Medium', healthStatus: 'Fair',      anomalyFlag: true,  buckwheatCoverHa:  190, vegetationCoverPct: 50, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.51 },
-  { district: 'South West Garo Hills',    ndvi: 0.47, ndviClass: 'Low',       ndwi: 0.07, moistureStress: 'High',   healthStatus: 'Poor',      anomalyFlag: true,  buckwheatCoverHa:  100, vegetationCoverPct: 47, season: 'Jan–Jun 2026', sentinelDate: 'MODIS Jan–Jun 2026', prevSeasonNDVI: 0.49 },
+  { district: 'East Khasi Hills',         ndvi: 0.66, ndviClass: 'High',      ndwi: -0.167, moistureStress: 'Medium', healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa: 5310, vegetationCoverPct: 66, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'West Khasi Hills',         ndvi: 0.71, ndviClass: 'Very High', ndwi: -0.223, moistureStress: 'High',   healthStatus: 'Excellent', anomalyFlag: false, buckwheatCoverHa:  170, vegetationCoverPct: 71, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'West Jaintia Hills',       ndvi: 0.66, ndviClass: 'High',      ndwi: -0.118, moistureStress: 'Low',    healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa: 1040, vegetationCoverPct: 66, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'South West Khasi Hills',   ndvi: 0.67, ndviClass: 'High',      ndwi: -0.170, moistureStress: 'Medium', healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  940, vegetationCoverPct: 67, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'Eastern West Khasi Hills', ndvi: 0.65, ndviClass: 'High',      ndwi: -0.146, moistureStress: 'Medium', healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  500, vegetationCoverPct: 65, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'East Jaintia Hills',       ndvi: 0.67, ndviClass: 'High',      ndwi: -0.159, moistureStress: 'Medium', healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  530, vegetationCoverPct: 67, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'Ri Bhoi',                  ndvi: 0.66, ndviClass: 'High',      ndwi: -0.117, moistureStress: 'Low',    healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  460, vegetationCoverPct: 66, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'North Garo Hills',         ndvi: 0.70, ndviClass: 'High',      ndwi: -0.062, moistureStress: 'None',   healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  190, vegetationCoverPct: 70, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'East Garo Hills',          ndvi: 0.72, ndviClass: 'Very High', ndwi: -0.178, moistureStress: 'Medium', healthStatus: 'Excellent', anomalyFlag: false, buckwheatCoverHa:   70, vegetationCoverPct: 72, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'West Garo Hills',          ndvi: 0.70, ndviClass: 'High',      ndwi: -0.067, moistureStress: 'None',   healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  350, vegetationCoverPct: 70, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'South Garo Hills',         ndvi: 0.73, ndviClass: 'Very High', ndwi: -0.212, moistureStress: 'High',   healthStatus: 'Excellent', anomalyFlag: false, buckwheatCoverHa:  190, vegetationCoverPct: 73, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
+  { district: 'South West Garo Hills',    ndvi: 0.69, ndviClass: 'High',      ndwi: -0.052, moistureStress: 'None',   healthStatus: 'Good',      anomalyFlag: false, buckwheatCoverHa:  100, vegetationCoverPct: 69, season: 'GEE composite (real)', sentinelDate: 'Meghalaya_NDVI_MAP_250m.tif', prevSeasonNDVI: null },
 ];
 
 export const waterData = [
@@ -77,86 +78,22 @@ export const waterData = [
   { district: 'South West Garo Hills',    rainfall: 1950, cwrBuckwheat: 350, cwrPlum: 720, cwrPeach: 680, cwrPassionFruit: 1400, waterClass: 'Medium',    irrigation: 'Minimal', adequacy: 'High'      },
 ];
 
-// ── 46 Real Blocks (from data/Blocks_46 shapefile) ─────────────────────────────
-export const priorityBlocks = {
-  'East Khasi Hills': [
-    { block: 'Mawlai',                score: 92, areaSqKm: 32   },
-    { block: 'Mawphlang',             score: 88, areaSqKm: 173  },
-    { block: 'Mylliem',               score: 86, areaSqKm: 167  },
-    { block: 'Mawpat',                score: 84, areaSqKm: 56   },
-    { block: 'Sohiong',               score: 82, areaSqKm: 187  },
-    { block: 'Mawryngkneng',          score: 79, areaSqKm: 323  },
-    { block: 'Pynursla',              score: 76, areaSqKm: 391  },
-    { block: 'Shella Bholaganj',      score: 73, areaSqKm: 289  },
-    { block: 'Mawsynram',             score: 70, areaSqKm: 477  },
-    { block: 'Mawkynrew',             score: 67, areaSqKm: 378  },
-    { block: 'Khatarshnong Laitkroh', score: 64, areaSqKm: 341  },
-  ],
-  'West Khasi Hills': [
-    { block: 'Nongstoin',  score: 85, areaSqKm: 1059 },
-    { block: 'Mawshynrut', score: 78, areaSqKm: 1605 },
-  ],
-  'West Jaintia Hills': [
-    { block: 'Thadlaskein', score: 82, areaSqKm: 797 },
-    { block: 'Amlarem',     score: 76, areaSqKm: 447 },
-    { block: 'Laskein',     score: 72, areaSqKm: 529 },
-  ],
-  'East Jaintia Hills': [
-    { block: 'Khliehriat', score: 68, areaSqKm: 971  },
-    { block: 'Saipung',    score: 62, areaSqKm: 1072 },
-  ],
-  'South West Khasi Hills': [
-    { block: 'Mawkyrwat', score: 75, areaSqKm: 744 },
-    { block: 'Ranikor',   score: 64, areaSqKm: 576 },
-  ],
-  'Eastern West Khasi Hills': [
-    { block: 'Mairang',        score: 72, areaSqKm: 868 },
-    { block: 'Mawthadraishan', score: 65, areaSqKm: 400 },
-  ],
-  'Ri Bhoi': [
-    { block: 'Jirang',      score: 62, areaSqKm: 664 },
-    { block: 'Umsning',     score: 60, areaSqKm: 673 },
-    { block: 'Umling',      score: 57, areaSqKm: 705 },
-    { block: 'Bhoirymbong', score: 52, areaSqKm: 328 },
-  ],
-  'North Garo Hills': [
-    { block: 'Kharkutta',   score: 52, areaSqKm: 430 },
-    { block: 'Bajengdoba',  score: 48, areaSqKm: 335 },
-    { block: 'Resubelpara', score: 44, areaSqKm: 307 },
-  ],
-  'East Garo Hills': [
-    { block: 'Songsak',        score: 46, areaSqKm: 635 },
-    { block: 'Samanda',        score: 42, areaSqKm: 547 },
-    { block: 'Dambo Rongjeng', score: 38, areaSqKm: 531 },
-  ],
-  'West Garo Hills': [
-    { block: 'Rongram',    score: 45, areaSqKm: 666 },
-    { block: 'Dadenggiri', score: 42, areaSqKm: 586 },
-    { block: 'Dalu',       score: 40, areaSqKm: 387 },
-    { block: 'Selsella',   score: 38, areaSqKm: 327 },
-    { block: 'Tikrikilla', score: 36, areaSqKm: 316 },
-    { block: 'Gambegre',   score: 34, areaSqKm: 241 },
-    { block: 'Demdemma',   score: 32, areaSqKm: 171 },
-  ],
-  'South Garo Hills': [
-    { block: 'Chokpot',    score: 40, areaSqKm: 591 },
-    { block: 'Rongara',    score: 37, areaSqKm: 559 },
-    { block: 'Gasuapara',  score: 34, areaSqKm: 342 },
-    { block: 'Baghmara',   score: 30, areaSqKm: 472 },
-  ],
-  'South West Garo Hills': [
-    { block: 'Zikzak',   score: 36, areaSqKm: 400 },
-    { block: 'Betasing',  score: 33, areaSqKm: 171 },
-    { block: 'Rerapara',  score: 30, areaSqKm: 159 },
-  ],
-};
+// Block-level priority is now real, computed data — see `block_priority`
+// dataset (backend/scripts/suitability_model.py: real MaxEnt raster zonal
+// stats against the 46 real Blocks_46 blocks + real farmer counts), served
+// via useData().blockPriority in PriorityZones.jsx. The hardcoded array that
+// used to live here has been removed.
 
+// User-supplied pastel palette (pink / blue / purple / green / yellow),
+// mapped High->Very Low in that order. Used as-is for map fills and legend
+// chips. Badge text/border use a darker shade of the same hue for
+// readability against white — the pastel itself is too light for text.
 export function getSuitColor(score) {
-  if (score >= 86) return '#1B5E20';
-  if (score >= 66) return '#388E3C';
-  if (score >= 46) return '#8BC34A';
-  if (score >= 26) return '#FDD835';
-  return '#E53935';
+  if (score >= 86) return '#F5A3A4'; // pink
+  if (score >= 66) return '#8CC6D9'; // blue
+  if (score >= 46) return '#C4A8E8'; // purple
+  if (score >= 26) return '#AFD3B7'; // green
+  return '#F9E68C'; // yellow
 }
 export function getSuitClass(score) {
   if (score >= 86) return 'High';
@@ -166,11 +103,11 @@ export function getSuitClass(score) {
   return 'Very Low';
 }
 export function getSuitBadgeStyle(score) {
-  if (score >= 86) return { background: '#E8F5E9', color: '#1B5E20', border: '1px solid #A5D6A7' };
-  if (score >= 66) return { background: '#F1F8E9', color: '#558B2F', border: '1px solid #C5E1A5' };
-  if (score >= 46) return { background: '#FFF8E1', color: '#E65100', border: '1px solid #FFD54F' };
-  if (score >= 26) return { background: '#FFF3E0', color: '#BF360C', border: '1px solid #FFCC80' };
-  return { background: '#FFEBEE', color: '#C62828', border: '1px solid #EF9A9A' };
+  if (score >= 86) return { background: '#FCEBEC', color: '#B3474A', border: '1px solid #F5A3A4' };
+  if (score >= 66) return { background: '#EAF6FA', color: '#2E7A93', border: '1px solid #8CC6D9' };
+  if (score >= 46) return { background: '#F4EEFC', color: '#7B4FA6', border: '1px solid #C4A8E8' };
+  if (score >= 26) return { background: '#EEF7F0', color: '#4B8058', border: '1px solid #AFD3B7' };
+  return { background: '#FDF9E9', color: '#93750A', border: '1px solid #F9E68C' };
 }
 export function getFrostColor(level) {
   if (level === 'High')    return '#B71C1C';

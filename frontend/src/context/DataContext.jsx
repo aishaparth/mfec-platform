@@ -27,6 +27,8 @@ const FIELD_TO_KEY = {
   ndwiYearly:          'ndwi_yearly',
   lulcYearly:          'lulc_yearly',
   landOtherYearly:     'land_other_yearly',
+  terrainStats:        'terrain_stats',
+  blockPriority:       'block_priority',
 };
 
 const EMPTY_STATE = {
@@ -36,7 +38,7 @@ const EMPTY_STATE = {
   activeFarmers: [], dropoutFarmers: [], groundwaterStations: [],
   groundwaterReadings: [], rainfallYearly: [], temperatureYearly: [],
   climateOtherYearly: [], ndviYearly: [], ndwiYearly: [], lulcYearly: [],
-  landOtherYearly: [],
+  landOtherYearly: [], terrainStats: [], blockPriority: [],
 };
 
 export function DataProvider({ children }) {
@@ -92,7 +94,7 @@ export function DataProvider({ children }) {
     setLastUpdated(prev => { const next = { ...prev }; delete next[key]; return next; });
   }, []);
 
-  const { districtStats, dropoutReasons, returnConditions } = state;
+  const { districtStats, dropoutReasons, returnConditions, activeFarmers } = state;
 
   // Derived: programme totals from districtStats (reactive)
   const PROGRAMME_TOTALS = useMemo(() => {
@@ -121,9 +123,58 @@ export function DataProvider({ children }) {
     };
   }, [districtStats, dropoutReasons, returnConditions]);
 
+  // Derived: harvest/productivity summary from activeFarmers' real yield_kg
+  // values (reactive — recomputes whenever admin edits/re-ingests survey data).
+  const PRODUCTIVITY_SUMMARY = useMemo(() => {
+    const af = Array.isArray(activeFarmers) ? activeFarmers : [];
+    const yields = af.map(f => f.yield_kg).filter(y => typeof y === 'number');
+    const mean = (arr) => arr.length ? arr.reduce((s, v) => s + v, 0) / arr.length : 0;
+    const median = (arr) => {
+      if (!arr.length) return 0;
+      const sorted = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    };
+    const viableThreshold_kg = 30; // policy threshold, not derived from survey data
+    const aboveViable = yields.filter(y => y >= viableThreshold_kg);
+    const improvedSeed = af.filter(f => f.seedSource === 'Government agencies' || f.seedSource === 'NGO / MFEC / Project support')
+      .map(f => f.yield_kg).filter(y => typeof y === 'number');
+    const ownSeed = af.filter(f => f.seedSource === 'Own saved seed')
+      .map(f => f.yield_kg).filter(y => typeof y === 'number');
+    return {
+      medianYield_kg: Math.round(median(yields)),
+      meanYield_kg: +mean(yields).toFixed(1),
+      viableThreshold_kg,
+      farmersAboveViable: aboveViable.length,
+      pctAboveViable: yields.length ? +((aboveViable.length / yields.length) * 100).toFixed(1) : 0,
+      improvedSeedYield_kg: improvedSeed.length ? Math.round(mean(improvedSeed)) : null,
+      ownSeedYield_kg: ownSeed.length ? Math.round(mean(ownSeed)) : null,
+      sampleSize: yields.length,
+    };
+  }, [activeFarmers]);
+
+  // Derived: which conditions revival-ready dropout farmers most need, from
+  // the real return_conds dataset (reactive).
+  const REVIVAL_INSIGHT = useMemo(() => {
+    const rc = Array.isArray(returnConditions) ? [...returnConditions] : [];
+    rc.sort((a, b) => (b.count || 0) - (a.count || 0));
+    const topThree = rc.slice(0, 3).map(r => r.condition);
+    const top = rc[0];
+    return {
+      topThree,
+      revivalWilling: PROGRAMME_TOTALS.revivalWilling,
+      topConditionPct: top?.pct ?? 0,
+      message: top
+        ? `${top.pct}% of revival-ready farmers cite "${top.condition}" as a condition to return — this should be the first intervention.`
+        : 'No return-conditions data available yet.',
+    };
+  }, [returnConditions, PROGRAMME_TOTALS]);
+
   const ctx = {
     ...state,
     PROGRAMME_TOTALS,
+    PRODUCTIVITY_SUMMARY,
+    REVIVAL_INSIGHT,
     lastUpdated,
     loading,
     refreshDatasets,
@@ -149,6 +200,8 @@ export function DataProvider({ children }) {
     setNdwiYearly:          (d) => update('ndwiYearly', d),
     setLulcYearly:          (d) => update('lulcYearly', d),
     setLandOtherYearly:     (d) => update('landOtherYearly', d),
+    setTerrainStats:        (d) => update('terrainStats', d),
+    setBlockPriority:       (d) => update('blockPriority', d),
 
     resetSuitabilityData:  () => reset('suitabilityData'),
     resetDropoutReasons:   () => reset('dropoutReasons'),
@@ -171,6 +224,8 @@ export function DataProvider({ children }) {
     resetNdwiYearly:          () => reset('ndwiYearly'),
     resetLulcYearly:          () => reset('lulcYearly'),
     resetLandOtherYearly:     () => reset('landOtherYearly'),
+    resetTerrainStats:        () => reset('terrainStats'),
+    resetBlockPriority:       () => reset('blockPriority'),
   };
 
   return <DataContext.Provider value={ctx}>{children}</DataContext.Provider>;

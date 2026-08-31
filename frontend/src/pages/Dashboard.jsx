@@ -183,11 +183,11 @@ export default function Dashboard() {
 
               {/* Suitability layers */}
               {['buckwheat', 'plum', 'peach', 'passionFruit'].includes(activeLayer) && [
-                { color: '#1B5E20', label: 'High (86–100)' },
-                { color: '#388E3C', label: 'Medium-High (66–85)' },
-                { color: '#8BC34A', label: 'Medium (46–65)' },
-                { color: '#FDD835', label: 'Low (26–45)' },
-                { color: '#E53935', label: 'Very Low (<26)' },
+                { color: '#F5A3A4', label: 'High (86–100)' },
+                { color: '#8CC6D9', label: 'Medium-High (66–85)' },
+                { color: '#C4A8E8', label: 'Medium (46–65)' },
+                { color: '#AFD3B7', label: 'Low (26–45)' },
+                { color: '#F9E68C', label: 'Very Low (<26)' },
               ].map(item => (
                 <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7, fontSize: '0.78rem', color: '#374151' }}>
                   <div style={{ width: 14, height: 14, borderRadius: 3, background: item.color, flexShrink: 0, border: '1px solid rgba(0,0,0,0.1)' }} />

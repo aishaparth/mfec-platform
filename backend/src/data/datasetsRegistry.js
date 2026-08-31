@@ -21,6 +21,9 @@ const KEYS = [
   'lulc_yearly',
   'land_other_yearly',
   'geo_layers',
+  'terrain_stats',
+  'block_priority',
+  'model_validation',
 ];
 
 module.exports = { KEYS };

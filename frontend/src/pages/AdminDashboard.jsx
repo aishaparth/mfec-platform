@@ -539,6 +539,143 @@ const TABULAR_LAYER_SCHEMA = {
   lulc: { required: ['district'], optional: ['evergreenForestPct', 'shrublandPct', 'builtupPct', 'croplandPct', 'otherPct', 'buckwheatCoverHa'] },
 };
 
+// Uploads a raw buckwheat survey xlsx (main quantitative survey or dropout
+// add-on module) and re-ingests it via the backend's Python parser —
+// modeled directly on GeoLayerManager's upload/status pattern below, minus
+// the "list of past uploads" (each upload just re-ingests, there's no
+// separate manifest for this).
+function BuckwheatSurveyUploader({ onImported }) {
+  const [uploading, setUploading] = useState(null); // null | 'main' | 'dropout'
+  const [error, setError] = useState('');
+  const [summary, setSummary] = useState(null);
+  const mainRef = useRef();
+  const dropoutRef = useRef();
+
+  async function handleUpload(surveyType, e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    setUploading(surveyType);
+    setError('');
+    setSummary(null);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('surveyType', surveyType);
+      const res = await client.post('/api/buckwheat-survey/upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+      setSummary({ surveyType, ...res.data.summary });
+      if (onImported) onImported();
+    } catch (err) {
+      setError((err && err.response && err.response.data && err.response.data.error) || 'Upload failed — make sure the file is a valid survey export (.xlsx).');
+    } finally {
+      setUploading(null);
+      e.target.value = '';
+    }
+  }
+
+  return (
+    <div style={CARD}>
+      <div style={{ fontSize: '1rem', fontWeight: 700, color: '#1A2332', fontFamily: 'var(--font-heading)', marginBottom: 4 }}>
+        Re-ingest Survey Source Files
+      </div>
+      <div style={{ fontSize: '0.77rem', color: '#6B7280', marginBottom: 12 }}>
+        Upload a fresh KoboToolbox export (.xlsx) to replace the tables above with real, re-parsed survey data.
+        District names are normalized automatically; unmatched rows are reported below rather than silently dropped.
+      </div>
+
+      <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+        <button style={BTN.blueOutline} onClick={() => mainRef.current && mainRef.current.click()} disabled={uploading !== null}>
+          {uploading === 'main' ? 'Ingesting…' : '↑ Upload Main Survey (active farmers)'}
+        </button>
+        <input type="file" accept=".xlsx" ref={mainRef} style={{ display: 'none' }} onChange={e => handleUpload('main', e)} />
+
+        <button style={BTN.blueOutline} onClick={() => dropoutRef.current && dropoutRef.current.click()} disabled={uploading !== null}>
+          {uploading === 'dropout' ? 'Ingesting…' : '↑ Upload Dropout Add-on Survey'}
+        </button>
+        <input type="file" accept=".xlsx" ref={dropoutRef} style={{ display: 'none' }} onChange={e => handleUpload('dropout', e)} />
+      </div>
+
+      {error && (
+        <div style={{ fontSize: '0.77rem', color: '#991B1B', background: '#FEE2E2', border: '1px solid #FECACA', borderRadius: 8, padding: '8px 12px', marginBottom: 12 }}>
+          {error}
+        </div>
+      )}
+
+      {summary && (
+        <div style={{ fontSize: '0.77rem', color: '#4B6352', background: '#E6ECE4', border: '1px solid #A8C4AC', borderRadius: 8, padding: '8px 12px', marginBottom: 12 }}>
+          {summary.surveyType === 'main' ? (
+            <>Main survey: {summary.main_matched}/{summary.main_total_rows} rows matched to a canonical district.</>
+          ) : (
+            <>Dropout survey: {summary.dropout_matched}/{summary.dropout_total_rows} rows matched to a canonical district.</>
+          )}
+          {' '}Datasets updated: {Object.entries(summary.written || {}).map(([k, n]) => `${k} (${n})`).join(', ')}.
+          {(summary.main_unmatched_districts && Object.keys(summary.main_unmatched_districts).length > 0) && (
+            <div style={{ marginTop: 4, color: '#92400E' }}>Unmatched district values: {JSON.stringify(summary.main_unmatched_districts)}</div>
+          )}
+          {(summary.dropout_unmatched_districts && Object.keys(summary.dropout_unmatched_districts).length > 0) && (
+            <div style={{ marginTop: 4, color: '#92400E' }}>Unmatched district values: {JSON.stringify(summary.dropout_unmatched_districts)}</div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Generic "Recompute from source rasters/model" trigger — POSTs to
+// /api/datasets/:key/recompute (backend/src/routes/datasets.js), which shells
+// out to the matching Python script and reports back which rows changed.
+// Reused for terrain_stats here and for suitability's MaxEnt recompute.
+function RecomputeButton({ datasetKey, label, description, onDone }) {
+  const [running, setRunning] = useState(false);
+  const [error, setError] = useState('');
+  const [summary, setSummary] = useState(null);
+
+  async function handleClick() {
+    setRunning(true);
+    setError('');
+    setSummary(null);
+    try {
+      const res = await client.post(`/api/datasets/${datasetKey}/recompute`);
+      setSummary(res.data.summary);
+      if (onDone) onDone();
+    } catch (err) {
+      setError((err && err.response && err.response.data && err.response.data.error) || 'Recompute failed.');
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  return (
+    <div style={{ ...CARD, marginBottom: 16 }}>
+      <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+        <button style={BTN.greenFill} onClick={handleClick} disabled={running}>
+          {running ? 'Recomputing…' : `⟳ ${label}`}
+        </button>
+        {description && <span style={{ fontSize: '0.77rem', color: '#6B7280' }}>{description}</span>}
+      </div>
+      {error && (
+        <div style={{ fontSize: '0.77rem', color: '#991B1B', background: '#FEE2E2', border: '1px solid #FECACA', borderRadius: 8, padding: '8px 12px', marginTop: 10 }}>
+          {error}
+        </div>
+      )}
+      {summary && (
+        <>
+          <div style={{ fontSize: '0.77rem', color: '#4B6352', background: '#E6ECE4', border: '1px solid #A8C4AC', borderRadius: 8, padding: '8px 12px', marginTop: 10 }}>
+            Recomputed: {Object.entries(summary.written || {}).map(([k, n]) => `${k} (${n})`).join(', ')}
+            {summary.method ? ` · method: ${summary.method}` : ''}
+            {summary.aucScore ? ` · AUC: ${summary.aucScore}` : ''}
+            {summary.presencePoints != null ? ` · trained on ${summary.presencePoints} real occurrence points` : ''}
+          </div>
+          {summary.caveat && (
+            <div style={{ fontSize: '0.77rem', color: '#92400E', background: '#FEF3C7', border: '1px solid #FCD34D', borderRadius: 8, padding: '8px 12px', marginTop: 8 }}>
+              ⚠ {summary.caveat}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
 function GeoLayerManager({ layerType, title, onImported }) {
   const { layers, loading, refresh } = useGeoLayers(layerType);
   const [label, setLabel] = useState('');
@@ -688,9 +825,12 @@ export default function AdminDashboard() {
     ndwiYearly, setNdwiYearly, resetNdwiYearly,
     lulcYearly, setLulcYearly, resetLulcYearly,
     landOtherYearly, setLandOtherYearly, resetLandOtherYearly,
+    terrainStats, setTerrainStats, resetTerrainStats,
+    blockPriority, setBlockPriority, resetBlockPriority,
     lastUpdated,
     refreshDatasets,
     loading: datasetsLoading,
+    PROGRAMME_TOTALS,
   } = useData();
 
   // Auth guard
@@ -851,7 +991,8 @@ export default function AdminDashboard() {
     { key: 'district',         label: 'District', type: 'select', options: DISTRICT_NAMES },
     { key: 'year',              label: 'Year',      type: 'number' },
     { key: 'annualRainfallMm',  label: 'Annual Rainfall (mm)', type: 'number' },
-    { key: 'rainfallAdequacy',  label: 'Adequacy',  type: 'select', options: ['Abundant', 'Adequate', 'Deficient'] },
+    { key: 'rainfallAdequacy',  label: 'Adequacy (computed)',  type: 'select', options: ['Abundant', 'Adequate', 'Deficient'], readonly: true },
+    { key: 'dataQuality',       label: 'Source', type: 'select', options: ['station', 'inherited'], readonly: true },
   ];
 
   const COLS_TEMPERATURE_YEARLY = [
@@ -861,7 +1002,8 @@ export default function AdminDashboard() {
     { key: 'maxTemperature',   label: 'Max (°C)',  type: 'number', step: 0.1 },
     { key: 'minTemperature',   label: 'Min (°C)',  type: 'number', step: 0.1 },
     { key: 'frostRiskDays',    label: 'Frost Days', type: 'number' },
-    { key: 'frostRiskLevel',   label: 'Frost Risk', type: 'select', options: ['High', 'Medium', 'Low', 'Minimal', 'None'] },
+    { key: 'frostRiskLevel',   label: 'Frost Risk (computed)', type: 'select', options: ['High', 'Medium', 'Low', 'Minimal', 'None'], readonly: true },
+    { key: 'dataQuality',      label: 'Source', type: 'select', options: ['station', 'lapse-rate-estimate'], readonly: true },
   ];
 
   const COLS_YEARLY_OTHER = [
@@ -878,8 +1020,8 @@ export default function AdminDashboard() {
     { key: 'year',                label: 'Year',      type: 'number' },
     { key: 'season',              label: 'Season',    type: 'text' },
     { key: 'ndvi',                label: 'NDVI',       type: 'number', step: 0.01 },
-    { key: 'ndviClass',           label: 'Class',      type: 'select', options: ['Very High', 'High', 'Medium', 'Low'] },
-    { key: 'healthStatus',        label: 'Health',     type: 'select', options: ['Excellent', 'Good', 'Fair', 'Poor'] },
+    { key: 'ndviClass',           label: 'Class (computed)',  type: 'select', options: ['Very High', 'High', 'Medium', 'Low'], readonly: true },
+    { key: 'healthStatus',        label: 'Health (computed)', type: 'select', options: ['Excellent', 'Good', 'Fair', 'Poor'], readonly: true },
     { key: 'vegetationCoverPct',  label: 'Veg. Cover %', type: 'number' },
     { key: 'anomalyFlag',         label: 'Anomaly',    type: 'select', options: ['true', 'false'] },
     { key: 'prevSeasonNDVI',      label: 'Prev. NDVI', type: 'number', step: 0.01 },
@@ -890,7 +1032,7 @@ export default function AdminDashboard() {
     { key: 'district',       label: 'District', type: 'select', options: DISTRICT_NAMES },
     { key: 'year',            label: 'Year',      type: 'number' },
     { key: 'ndwi',            label: 'NDWI',      type: 'number', step: 0.01 },
-    { key: 'moistureStress',  label: 'Moisture Stress', type: 'select', options: ['None', 'Low', 'Medium', 'High'] },
+    { key: 'moistureStress',  label: 'Moisture Stress (computed)', type: 'select', options: ['None', 'Low', 'Medium', 'High'], readonly: true },
   ];
 
   const COLS_LULC_YEARLY = [
@@ -903,6 +1045,51 @@ export default function AdminDashboard() {
     { key: 'otherPct',             label: 'Other %',            type: 'number', step: 0.1 },
     { key: 'buckwheatCoverHa',     label: 'Buckwheat Cover (ha)', type: 'number' },
   ];
+
+  // Real zonal statistics computed from raster layers (DEM/Slope/Aspect/
+  // LULC/CWSI/NDVI/NDWI) — every column is read-only since these are
+  // recomputed from source rasters via the button above, not hand-typed.
+  // lulc/cwsi/ndwi class percentages are nested per-code objects in the
+  // stored dataset; dominantClassLabel() below flattens each to a single
+  // "code (pct%)" string for display in this table only.
+  const COLS_TERRAIN_STATS = [
+    { key: 'district',       label: 'District',        type: 'text', readonly: true },
+    { key: 'elevation_m',    label: 'Elevation (m)',    type: 'number', readonly: true },
+    { key: 'slope_deg',      label: 'Slope (°)',        type: 'number', readonly: true },
+    { key: 'aspect_deg',     label: 'Aspect (°, circular mean)', type: 'number', readonly: true },
+    { key: 'ndvi_mean',      label: 'NDVI (mean)',      type: 'number', readonly: true },
+    { key: 'dominantLulc',   label: 'Dominant LULC class', type: 'text', readonly: true },
+    { key: 'dominantCwsi',   label: 'Dominant CWSI class', type: 'text', readonly: true },
+    { key: 'dominantNdwi',   label: 'Dominant NDWI class', type: 'text', readonly: true },
+  ];
+
+  // Real block-level suitability — every column read-only since this is
+  // recomputed from the real raster + real farmer counts, not hand-typed.
+  const COLS_BLOCK_PRIORITY = [
+    { key: 'district',         label: 'District', type: 'select', options: DISTRICT_NAMES, readonly: true },
+    { key: 'block',            label: 'Block',     type: 'text', readonly: true },
+    { key: 'areaSqKm',         label: 'Area (km²)', type: 'number', readonly: true },
+    { key: 'suitabilityScore', label: 'Suitability (raster)', type: 'number', readonly: true },
+    { key: 'programmeScore',   label: 'Programme Readiness', type: 'number', readonly: true },
+    { key: 'combinedScore',    label: 'Combined Score', type: 'number', readonly: true },
+    { key: 'activeFarmers',    label: 'Active Farmers', type: 'number', readonly: true },
+    { key: 'dropoutFarmers',   label: 'Dropout Farmers', type: 'number', readonly: true },
+  ];
+
+  function dominantClassLabel(classPct) {
+    if (!classPct || typeof classPct !== 'object') return '—';
+    const entries = Object.entries(classPct);
+    if (!entries.length) return '—';
+    const [code, pct] = entries.reduce((a, b) => (b[1] > a[1] ? b : a));
+    return `class ${code} (${pct}%)`;
+  }
+
+  const terrainStatsDisplay = (Array.isArray(terrainStats) ? terrainStats : []).map(r => ({
+    ...r,
+    dominantLulc: dominantClassLabel(r.lulc_class_pct),
+    dominantCwsi: dominantClassLabel(r.cwsi_class_pct),
+    dominantNdwi: dominantClassLabel(r.ndwi_class_pct),
+  }));
 
   // ── Derived KPIs ──────────────────────────────────────────────────────────
 
@@ -952,6 +1139,8 @@ export default function AdminDashboard() {
     { name: 'NDWI (Yearly)',           key: 'ndwi_yearly',        data: ndwiYearly,        reset: resetNdwiYearly },
     { name: 'LULC (Yearly)',           key: 'lulc_yearly',        data: lulcYearly,        reset: resetLulcYearly },
     { name: 'Other Land Data (Yearly)', key: 'land_other_yearly', data: landOtherYearly,   reset: resetLandOtherYearly },
+    { name: 'Terrain Statistics (raster-derived)', key: 'terrain_stats', data: terrainStats, reset: resetTerrainStats },
+    { name: 'Block Priority (raster-derived)', key: 'block_priority', data: blockPriority, reset: resetBlockPriority },
   ];
 
   function handleExportAll() {
@@ -1158,6 +1347,8 @@ export default function AdminDashboard() {
               Buckwheat — Farmer Survey &amp; Programme Data
             </h2>
 
+            <BuckwheatSurveyUploader onImported={refreshDatasets} />
+
             {/* 1A — District Overview Stats */}
             <DatasetPanel
               title="District Overview Statistics"
@@ -1196,7 +1387,7 @@ export default function AdminDashboard() {
             {/* 1C — Return Conditions */}
             <DatasetPanel
               title="Return Conditions"
-              subtitle="Conditions required for revival-ready farmers to return · n=153 revival-ready farmers"
+              subtitle={`Conditions required for revival-ready farmers to return · n=${PROGRAMME_TOTALS.revivalWilling} revival-ready farmers`}
               data={returnConditions}
               columns={COLS_RETURN_CONDITIONS}
               onSave={setReturnConditions}
@@ -1205,7 +1396,7 @@ export default function AdminDashboard() {
               lastUpdated={lastUpdated && lastUpdated['return_conds']}
               extraContent={
                 <div style={{ fontSize: '0.77rem', color: '#92400E', background: '#FEF3C7', border: '1px solid #FCD34D', borderRadius: 8, padding: '8px 12px', marginBottom: 12 }}>
-                  Survey scope: n=153 revival-ready farmers (85% of 180 dropouts). Data source: KoboToolbox field survey 2021–2023.
+                  Survey scope: n={PROGRAMME_TOTALS.revivalWilling} revival-ready farmers ({PROGRAMME_TOTALS.revivalRate}% of {PROGRAMME_TOTALS.dropoutFarmers} dropouts). Data source: {PROGRAMME_TOTALS.dataSource} {PROGRAMME_TOTALS.surveyYear}.
                 </div>
               }
             />
@@ -1334,9 +1525,19 @@ export default function AdminDashboard() {
               Suitability Scores (All Crops)
             </h2>
 
+            <RecomputeButton
+              datasetKey="suitability"
+              label="Recompute Buckwheat Suitability (MaxEnt)"
+              description="Fits a real MaxEnt model on real farmer GPS points + DEM/Slope/Aspect/LULC/CWSI/NDVI/NDWI rasters — takes 1-2 minutes. Only the 'Buckwheat' column below is updated; Plum/Peach/Passion Fruit have no real occurrence data yet and stay admin-typed."
+              onDone={refreshDatasets}
+            />
+            <div style={{ fontSize: '0.72rem', color: '#6B7280', marginBottom: 16 }}>
+              Full-raster predicted suitability surface: <a href="/api/datasets/suitability-raster/buckwheat" target="_blank" rel="noreferrer">download GeoTIFF</a> (after recomputing).
+            </div>
+
             <DatasetPanel
               title="District Suitability Scores"
-              subtitle="MaxEnt model suitability per crop per district (0–100)"
+              subtitle="MaxEnt model suitability per crop per district (0–100) — Buckwheat is real-model-derived, other crops are admin-typed pending real occurrence data"
               data={suitabilityData}
               columns={COLS_SUITABILITY}
               onSave={setSuitabilityData}
@@ -1364,6 +1565,21 @@ export default function AdminDashboard() {
               setScenarioScores={setScenarioScores}
               resetScenarioScores={resetScenarioScores}
               lastUpdated={lastUpdated}
+            />
+
+            <h3 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#374151', marginBottom: 12, marginTop: 20 }}>Block-Level Priority (Buckwheat)</h3>
+            <div style={{ fontSize: '0.77rem', color: '#6B7280', marginBottom: 12 }}>
+              Real block-level suitability — zonal stats of the MaxEnt raster above against the 46 real Blocks_46 boundaries, blended 50/50 with real active/dropout farmer counts per block. Recomputes automatically whenever "Recompute Buckwheat Suitability" above is run (chained in the same model run), replacing what used to be a fixed hardcoded list.
+            </div>
+            <DatasetPanel
+              title="Block Priority Rankings"
+              subtitle="46 real blocks — Priority Zones page and reports read from this table"
+              data={blockPriority}
+              columns={COLS_BLOCK_PRIORITY}
+              onSave={setBlockPriority}
+              onReset={resetBlockPriority}
+              storageKey="block_priority"
+              lastUpdated={lastUpdated && lastUpdated['block_priority']}
             />
           </div>
         )}
@@ -1416,6 +1632,13 @@ export default function AdminDashboard() {
             <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1A2332', fontFamily: 'var(--font-heading)', marginBottom: 20, marginTop: 0 }}>
               Climate Data Management
             </h2>
+
+            <RecomputeButton
+              datasetKey="climate_data"
+              label="Recompute from Real Weather Data"
+              description="Re-ingests data/Weather_data/ (real IMD district-level daily rainfall + monthly station temperature). 7 of 12 districts have direct rainfall stations (rest inherit from their parent district); 2 of 12 have direct temperature stations (rest use an elevation lapse-rate estimate) — see the Source column below."
+              onDone={refreshDatasets}
+            />
 
             <DatasetPanel
               title="Rainfall (Yearly)"
@@ -1501,6 +1724,24 @@ export default function AdminDashboard() {
               onReset={resetLandOtherYearly}
               storageKey="land_other_yearly"
               lastUpdated={lastUpdated && lastUpdated['land_other_yearly']}
+            />
+
+            <h3 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#374151', marginBottom: 12, marginTop: 4 }}>Terrain &amp; Raster-Derived Statistics</h3>
+            <RecomputeButton
+              datasetKey="terrain_stats"
+              label="Recompute from Source Rasters"
+              description="Re-runs zonal statistics against the real DEM, Slope, Aspect, LULC, CWSI, NDVI, and NDWI raster files in data/ — takes ~1-2 minutes."
+              onDone={refreshDatasets}
+            />
+            <DatasetPanel
+              title="Terrain Statistics (per district)"
+              subtitle="Elevation, slope, aspect, NDVI, and dominant LULC/CWSI/NDWI classes — computed from real raster layers, not hand-entered"
+              data={terrainStatsDisplay}
+              columns={COLS_TERRAIN_STATS}
+              onSave={(rows) => setTerrainStats(rows.map(({ dominantLulc, dominantCwsi, dominantNdwi, ...rest }) => rest))}
+              onReset={resetTerrainStats}
+              storageKey="terrain_stats"
+              lastUpdated={lastUpdated && lastUpdated['terrain_stats']}
             />
 
             <h3 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#374151', marginBottom: 12, marginTop: 4 }}>NDVI / NDWI / LULC Map Layers</h3>

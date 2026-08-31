@@ -1,7 +1,18 @@
 {
   "lastUpdated": {
-    "dropout_reasons": "2026-07-31T09:31:33.672Z",
+    "dropout_reasons": "2026-08-17T10:42:39.464Z",
     "geo_layers": "2026-08-04T04:43:37.961Z",
-    "ndvi_yearly": "2026-08-04T04:43:38.070Z"
+    "ndvi_yearly": "2026-08-04T04:43:38.070Z",
+    "district_stats": "2026-08-17T10:42:39.464Z",
+    "block_level": "2026-08-17T10:42:39.464Z",
+    "active_farmers": "2026-08-17T10:42:22.682Z",
+    "seed_sources": "2026-08-17T10:42:22.682Z",
+    "yield_bands": "2026-08-17T10:42:22.682Z",
+    "dropout_farmers": "2026-08-17T10:42:39.464Z",
+    "return_conds": "2026-08-17T10:42:39.464Z",
+    "terrain_stats": "2026-08-17T10:58:23.546Z",
+    "suitability": "2026-08-17T12:15:45.199Z",
+    "rainfall_yearly": "2026-08-18T13:26:16.555Z",
+    "temperature_yearly": "2026-08-18T13:26:16.555Z"
   }
 }

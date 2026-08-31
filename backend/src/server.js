@@ -10,6 +10,7 @@ const waterRoutes = require('./routes/water');
 const authRoutes = require('./routes/auth');
 const datasetsRoutes = require('./routes/datasets');
 const geoLayersRoutes = require('./routes/geoLayers');
+const buckwheatSurveyRoutes = require('./routes/buckwheatSurvey');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -25,6 +26,7 @@ app.use('/api/water', waterRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/datasets', datasetsRoutes);
 app.use('/api/geo-layers', geoLayersRoutes);
+app.use('/api/buckwheat-survey', buckwheatSurveyRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({

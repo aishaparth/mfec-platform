@@ -53,10 +53,11 @@ export default function ClimateRisk() {
     if (!d) return '#ccc';
     if (activeLayer === 'frost') return getFrostColor(d.frostLevel);
     if (activeLayer === 'rainfall') {
+      // Real range (2010-2022): 879-10019mm/yr — see climate_ingest.py.
       const r = d.rainfall;
-      if (r >= 3000) return '#0D47A1';
-      if (r >= 2500) return '#1976D2';
-      if (r >= 2000) return '#64B5F6';
+      if (r >= 7000) return '#0D47A1';
+      if (r >= 4400) return '#1976D2';
+      if (r >= 2200) return '#64B5F6';
       return '#FFB74D';
     }
     if (activeLayer === 'temperature') {
@@ -85,18 +86,22 @@ export default function ClimateRisk() {
       </div>`;
   };
 
+  // Frost/rainfall bands match backend/scripts/climate_ingest.py's real-data
+  // calibrated thresholds (derive.js) — not the old placeholder's narrower
+  // ranges. Temperature legend is unchanged: real mean temps (~17-24C)
+  // still fall in the same bands as before.
   const frostLegend = [
-    { color: '#B71C1C', label: 'High Frost Risk (>10 days)' },
-    { color: '#E64A19', label: 'Medium (5–10 days)' },
-    { color: '#F57F17', label: 'Low (1–4 days)' },
-    { color: '#8BC34A', label: 'Minimal (≤2 days)' },
+    { color: '#B71C1C', label: 'High Frost Risk (>45 days)' },
+    { color: '#E64A19', label: 'Medium (21–45 days)' },
+    { color: '#F57F17', label: 'Low (6–20 days)' },
+    { color: '#8BC34A', label: 'Minimal (1–5 days)' },
     { color: '#1B5E20', label: 'No Frost Risk' },
   ];
   const rainfallLegend = [
-    { color: '#0D47A1', label: '≥3,000 mm (Very High)' },
-    { color: '#1976D2', label: '2,500–2,999 mm' },
-    { color: '#64B5F6', label: '2,000–2,499 mm' },
-    { color: '#FFB74D', label: '<2,000 mm' },
+    { color: '#0D47A1', label: '≥7,000 mm (Very Abundant)' },
+    { color: '#1976D2', label: '4,400–6,999 mm (Abundant)' },
+    { color: '#64B5F6', label: '2,200–4,399 mm (Adequate)' },
+    { color: '#FFB74D', label: '<2,200 mm (Deficient)' },
   ];
   const tempLegend = [
     { color: '#1B5E20', label: '≤18°C (Cool – Optimal)' },
@@ -243,7 +248,7 @@ export default function ClimateRisk() {
                   <Tooltip formatter={(v) => [`${v.toLocaleString()} mm`]} />
                   <Bar dataKey="rainfall" name="Rainfall (mm)" radius={[4, 4, 0, 0]}>
                     {[...climateDataLive].sort((a, b) => b.rainfall - a.rainfall).map(d => (
-                      <Cell key={d.district} fill={d.rainfall >= 3000 ? '#0D47A1' : d.rainfall >= 2500 ? '#1976D2' : '#64B5F6'} />
+                      <Cell key={d.district} fill={d.rainfall >= 7000 ? '#0D47A1' : d.rainfall >= 4400 ? '#1976D2' : d.rainfall >= 2200 ? '#64B5F6' : '#FFB74D'} />
                     ))}
                   </Bar>
                 </BarChart>

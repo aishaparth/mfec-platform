@@ -1,14 +1,1202 @@
 [
-  { "district": "East Khasi Hills",         "year": 2026, "meanTemperature": 17.2, "maxTemperature": 22.7, "minTemperature": 7.2,  "frostRiskDays": 12, "frostRiskLevel": "High" },
-  { "district": "West Khasi Hills",         "year": 2026, "meanTemperature": 16.8, "maxTemperature": 22.3, "minTemperature": 6.8,  "frostRiskDays": 8,  "frostRiskLevel": "Medium" },
-  { "district": "West Jaintia Hills",       "year": 2026, "meanTemperature": 18.5, "maxTemperature": 24.0, "minTemperature": 8.5,  "frostRiskDays": 5,  "frostRiskLevel": "Medium" },
-  { "district": "South West Khasi Hills",   "year": 2026, "meanTemperature": 20.1, "maxTemperature": 25.6, "minTemperature": 10.1, "frostRiskDays": 2,  "frostRiskLevel": "Low" },
-  { "district": "Eastern West Khasi Hills", "year": 2026, "meanTemperature": 19.2, "maxTemperature": 24.7, "minTemperature": 9.2,  "frostRiskDays": 3,  "frostRiskLevel": "Low" },
-  { "district": "East Jaintia Hills",       "year": 2026, "meanTemperature": 21.5, "maxTemperature": 27.0, "minTemperature": 11.5, "frostRiskDays": 1,  "frostRiskLevel": "Minimal" },
-  { "district": "Ri Bhoi",                  "year": 2026, "meanTemperature": 22.3, "maxTemperature": 27.8, "minTemperature": 12.3, "frostRiskDays": 0,  "frostRiskLevel": "None" },
-  { "district": "North Garo Hills",         "year": 2026, "meanTemperature": 23.8, "maxTemperature": 29.3, "minTemperature": 13.8, "frostRiskDays": 0,  "frostRiskLevel": "None" },
-  { "district": "East Garo Hills",          "year": 2026, "meanTemperature": 24.5, "maxTemperature": 30.0, "minTemperature": 14.5, "frostRiskDays": 0,  "frostRiskLevel": "None" },
-  { "district": "West Garo Hills",          "year": 2026, "meanTemperature": 25.1, "maxTemperature": 30.6, "minTemperature": 15.1, "frostRiskDays": 0,  "frostRiskLevel": "None" },
-  { "district": "South Garo Hills",         "year": 2026, "meanTemperature": 26.2, "maxTemperature": 31.7, "minTemperature": 16.2, "frostRiskDays": 0,  "frostRiskLevel": "None" },
-  { "district": "South West Garo Hills",    "year": 2026, "meanTemperature": 25.8, "maxTemperature": 31.3, "minTemperature": 15.8, "frostRiskDays": 0,  "frostRiskLevel": "None" }
+  {
+    "district": "East Garo Hills",
+    "year": 2010,
+    "meanTemperature": 22.0,
+    "maxTemperature": 29.7,
+    "minTemperature": 8.3,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2011,
+    "meanTemperature": 21.4,
+    "maxTemperature": 29.5,
+    "minTemperature": 6.9,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2012,
+    "meanTemperature": 21.3,
+    "maxTemperature": 29.9,
+    "minTemperature": 7.5,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2013,
+    "meanTemperature": 21.7,
+    "maxTemperature": 30.0,
+    "minTemperature": 6.5,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2014,
+    "meanTemperature": 21.9,
+    "maxTemperature": 30.7,
+    "minTemperature": 8.7,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2015,
+    "meanTemperature": 21.7,
+    "maxTemperature": 29.5,
+    "minTemperature": 8.9,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2016,
+    "meanTemperature": 22.0,
+    "maxTemperature": 31.0,
+    "minTemperature": 8.3,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2017,
+    "meanTemperature": 21.7,
+    "maxTemperature": 29.5,
+    "minTemperature": 8.0,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2018,
+    "meanTemperature": 21.4,
+    "maxTemperature": 29.9,
+    "minTemperature": 7.8,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Garo Hills",
+    "year": 2019,
+    "meanTemperature": 22.2,
+    "maxTemperature": 30.7,
+    "minTemperature": 7.6,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2010,
+    "meanTemperature": 18.0,
+    "maxTemperature": 24.6,
+    "minTemperature": 7.1,
+    "frostRiskDays": 6,
+    "frostRiskLevel": "Low",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2011,
+    "meanTemperature": 17.4,
+    "maxTemperature": 24.4,
+    "minTemperature": 4.8,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2012,
+    "meanTemperature": 17.2,
+    "maxTemperature": 24.6,
+    "minTemperature": 5.1,
+    "frostRiskDays": 21,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2013,
+    "meanTemperature": 17.9,
+    "maxTemperature": 24.9,
+    "minTemperature": 5.0,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2014,
+    "meanTemperature": 18.1,
+    "maxTemperature": 25.5,
+    "minTemperature": 7.0,
+    "frostRiskDays": 5,
+    "frostRiskLevel": "Minimal",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2015,
+    "meanTemperature": 17.7,
+    "maxTemperature": 24.2,
+    "minTemperature": 6.7,
+    "frostRiskDays": 5,
+    "frostRiskLevel": "Minimal",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2016,
+    "meanTemperature": 18.0,
+    "maxTemperature": 25.8,
+    "minTemperature": 5.8,
+    "frostRiskDays": 9,
+    "frostRiskLevel": "Low",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2017,
+    "meanTemperature": 17.5,
+    "maxTemperature": 24.2,
+    "minTemperature": 6.5,
+    "frostRiskDays": 6,
+    "frostRiskLevel": "Low",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2018,
+    "meanTemperature": 17.3,
+    "maxTemperature": 24.9,
+    "minTemperature": 4.3,
+    "frostRiskDays": 21,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2019,
+    "meanTemperature": 18.1,
+    "maxTemperature": 25.8,
+    "minTemperature": 6.5,
+    "frostRiskDays": 8,
+    "frostRiskLevel": "Low",
+    "dataQuality": "station"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2010,
+    "meanTemperature": 18.3,
+    "maxTemperature": 26.1,
+    "minTemperature": 4.7,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2011,
+    "meanTemperature": 17.7,
+    "maxTemperature": 25.9,
+    "minTemperature": 3.2,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2012,
+    "meanTemperature": 17.6,
+    "maxTemperature": 26.3,
+    "minTemperature": 3.8,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2013,
+    "meanTemperature": 18.1,
+    "maxTemperature": 26.4,
+    "minTemperature": 2.9,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2014,
+    "meanTemperature": 18.3,
+    "maxTemperature": 27.1,
+    "minTemperature": 5.1,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2015,
+    "meanTemperature": 18.0,
+    "maxTemperature": 25.9,
+    "minTemperature": 5.2,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2016,
+    "meanTemperature": 18.4,
+    "maxTemperature": 27.3,
+    "minTemperature": 4.7,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2017,
+    "meanTemperature": 18.0,
+    "maxTemperature": 25.8,
+    "minTemperature": 4.3,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2018,
+    "meanTemperature": 17.8,
+    "maxTemperature": 26.3,
+    "minTemperature": 4.1,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2019,
+    "meanTemperature": 18.6,
+    "maxTemperature": 27.0,
+    "minTemperature": 4.0,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2010,
+    "meanTemperature": 20.6,
+    "maxTemperature": 29.5,
+    "minTemperature": 4.2,
+    "frostRiskDays": 30,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2011,
+    "meanTemperature": 20.0,
+    "maxTemperature": 29.3,
+    "minTemperature": 3.6,
+    "frostRiskDays": 35,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2012,
+    "meanTemperature": 20.0,
+    "maxTemperature": 29.9,
+    "minTemperature": 4.5,
+    "frostRiskDays": 29,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2013,
+    "meanTemperature": 20.2,
+    "maxTemperature": 29.8,
+    "minTemperature": 2.7,
+    "frostRiskDays": 35,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2014,
+    "meanTemperature": 20.4,
+    "maxTemperature": 30.6,
+    "minTemperature": 5.1,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2015,
+    "meanTemperature": 20.3,
+    "maxTemperature": 29.5,
+    "minTemperature": 5.7,
+    "frostRiskDays": 22,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2016,
+    "meanTemperature": 20.7,
+    "maxTemperature": 30.8,
+    "minTemperature": 5.5,
+    "frostRiskDays": 21,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2017,
+    "meanTemperature": 20.5,
+    "maxTemperature": 29.4,
+    "minTemperature": 4.1,
+    "frostRiskDays": 26,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2018,
+    "meanTemperature": 20.2,
+    "maxTemperature": 29.6,
+    "minTemperature": 5.9,
+    "frostRiskDays": 17,
+    "frostRiskLevel": "Low",
+    "dataQuality": "station"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2019,
+    "meanTemperature": 21.0,
+    "maxTemperature": 30.2,
+    "minTemperature": 3.4,
+    "frostRiskDays": 22,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "station"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2010,
+    "meanTemperature": 23.3,
+    "maxTemperature": 31.0,
+    "minTemperature": 9.6,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2011,
+    "meanTemperature": 22.7,
+    "maxTemperature": 30.8,
+    "minTemperature": 8.2,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2012,
+    "meanTemperature": 22.6,
+    "maxTemperature": 31.2,
+    "minTemperature": 8.8,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2013,
+    "meanTemperature": 23.0,
+    "maxTemperature": 31.3,
+    "minTemperature": 7.8,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2014,
+    "meanTemperature": 23.2,
+    "maxTemperature": 32.0,
+    "minTemperature": 10.0,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2015,
+    "meanTemperature": 23.0,
+    "maxTemperature": 30.8,
+    "minTemperature": 10.2,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2016,
+    "meanTemperature": 23.3,
+    "maxTemperature": 32.3,
+    "minTemperature": 9.6,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2017,
+    "meanTemperature": 23.0,
+    "maxTemperature": 30.8,
+    "minTemperature": 9.3,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2018,
+    "meanTemperature": 22.7,
+    "maxTemperature": 31.2,
+    "minTemperature": 9.1,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2019,
+    "meanTemperature": 23.5,
+    "maxTemperature": 32.0,
+    "minTemperature": 8.9,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2010,
+    "meanTemperature": 23.4,
+    "maxTemperature": 31.2,
+    "minTemperature": 9.8,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2011,
+    "meanTemperature": 22.8,
+    "maxTemperature": 31.0,
+    "minTemperature": 8.3,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2012,
+    "meanTemperature": 22.7,
+    "maxTemperature": 31.4,
+    "minTemperature": 8.9,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2013,
+    "meanTemperature": 23.2,
+    "maxTemperature": 31.5,
+    "minTemperature": 8.0,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2014,
+    "meanTemperature": 23.4,
+    "maxTemperature": 32.2,
+    "minTemperature": 10.2,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2015,
+    "meanTemperature": 23.1,
+    "maxTemperature": 31.0,
+    "minTemperature": 10.3,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2016,
+    "meanTemperature": 23.5,
+    "maxTemperature": 32.4,
+    "minTemperature": 9.8,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2017,
+    "meanTemperature": 23.1,
+    "maxTemperature": 30.9,
+    "minTemperature": 9.4,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2018,
+    "meanTemperature": 22.9,
+    "maxTemperature": 31.4,
+    "minTemperature": 9.2,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2019,
+    "meanTemperature": 23.7,
+    "maxTemperature": 32.1,
+    "minTemperature": 9.1,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2010,
+    "meanTemperature": 19.1,
+    "maxTemperature": 26.9,
+    "minTemperature": 5.5,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2011,
+    "meanTemperature": 18.5,
+    "maxTemperature": 26.7,
+    "minTemperature": 4.0,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2012,
+    "meanTemperature": 18.4,
+    "maxTemperature": 27.1,
+    "minTemperature": 4.6,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2013,
+    "meanTemperature": 18.9,
+    "maxTemperature": 27.2,
+    "minTemperature": 3.7,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2014,
+    "meanTemperature": 19.1,
+    "maxTemperature": 27.9,
+    "minTemperature": 5.9,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2015,
+    "meanTemperature": 18.8,
+    "maxTemperature": 26.7,
+    "minTemperature": 6.0,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2016,
+    "meanTemperature": 19.2,
+    "maxTemperature": 28.1,
+    "minTemperature": 5.5,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2017,
+    "meanTemperature": 18.8,
+    "maxTemperature": 26.6,
+    "minTemperature": 5.1,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2018,
+    "meanTemperature": 18.6,
+    "maxTemperature": 27.1,
+    "minTemperature": 4.9,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2019,
+    "meanTemperature": 19.4,
+    "maxTemperature": 27.8,
+    "minTemperature": 4.8,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2010,
+    "meanTemperature": 23.4,
+    "maxTemperature": 31.2,
+    "minTemperature": 9.8,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2011,
+    "meanTemperature": 22.8,
+    "maxTemperature": 31.0,
+    "minTemperature": 8.3,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2012,
+    "meanTemperature": 22.7,
+    "maxTemperature": 31.4,
+    "minTemperature": 8.9,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2013,
+    "meanTemperature": 23.2,
+    "maxTemperature": 31.5,
+    "minTemperature": 8.0,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2014,
+    "meanTemperature": 23.4,
+    "maxTemperature": 32.2,
+    "minTemperature": 10.2,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2015,
+    "meanTemperature": 23.1,
+    "maxTemperature": 31.0,
+    "minTemperature": 10.3,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2016,
+    "meanTemperature": 23.5,
+    "maxTemperature": 32.4,
+    "minTemperature": 9.8,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2017,
+    "meanTemperature": 23.1,
+    "maxTemperature": 30.9,
+    "minTemperature": 9.4,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2018,
+    "meanTemperature": 22.9,
+    "maxTemperature": 31.4,
+    "minTemperature": 9.2,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2019,
+    "meanTemperature": 23.7,
+    "maxTemperature": 32.1,
+    "minTemperature": 9.1,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2010,
+    "meanTemperature": 19.2,
+    "maxTemperature": 27.0,
+    "minTemperature": 5.6,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2011,
+    "meanTemperature": 18.6,
+    "maxTemperature": 26.8,
+    "minTemperature": 4.1,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2012,
+    "meanTemperature": 18.5,
+    "maxTemperature": 27.2,
+    "minTemperature": 4.7,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2013,
+    "meanTemperature": 19.0,
+    "maxTemperature": 27.3,
+    "minTemperature": 3.8,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2014,
+    "meanTemperature": 19.2,
+    "maxTemperature": 28.0,
+    "minTemperature": 6.0,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2015,
+    "meanTemperature": 18.9,
+    "maxTemperature": 26.8,
+    "minTemperature": 6.1,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2016,
+    "meanTemperature": 19.3,
+    "maxTemperature": 28.2,
+    "minTemperature": 5.6,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2017,
+    "meanTemperature": 18.9,
+    "maxTemperature": 26.7,
+    "minTemperature": 5.2,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2018,
+    "meanTemperature": 18.7,
+    "maxTemperature": 27.2,
+    "minTemperature": 5.0,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2019,
+    "meanTemperature": 19.5,
+    "maxTemperature": 27.9,
+    "minTemperature": 4.9,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2010,
+    "meanTemperature": 19.5,
+    "maxTemperature": 27.3,
+    "minTemperature": 5.9,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2011,
+    "meanTemperature": 18.9,
+    "maxTemperature": 27.1,
+    "minTemperature": 4.4,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2012,
+    "meanTemperature": 18.8,
+    "maxTemperature": 27.5,
+    "minTemperature": 5.0,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2013,
+    "meanTemperature": 19.3,
+    "maxTemperature": 27.6,
+    "minTemperature": 4.1,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2014,
+    "meanTemperature": 19.5,
+    "maxTemperature": 28.3,
+    "minTemperature": 6.3,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2015,
+    "meanTemperature": 19.2,
+    "maxTemperature": 27.1,
+    "minTemperature": 6.4,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2016,
+    "meanTemperature": 19.6,
+    "maxTemperature": 28.5,
+    "minTemperature": 5.9,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2017,
+    "meanTemperature": 19.2,
+    "maxTemperature": 27.0,
+    "minTemperature": 5.5,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2018,
+    "meanTemperature": 19.0,
+    "maxTemperature": 27.5,
+    "minTemperature": 5.3,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2019,
+    "meanTemperature": 19.8,
+    "maxTemperature": 28.2,
+    "minTemperature": 5.2,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2010,
+    "meanTemperature": 24.3,
+    "maxTemperature": 32.0,
+    "minTemperature": 10.6,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2011,
+    "meanTemperature": 23.7,
+    "maxTemperature": 31.8,
+    "minTemperature": 9.2,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2012,
+    "meanTemperature": 23.6,
+    "maxTemperature": 32.2,
+    "minTemperature": 9.8,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2013,
+    "meanTemperature": 24.0,
+    "maxTemperature": 32.3,
+    "minTemperature": 8.8,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2014,
+    "meanTemperature": 24.2,
+    "maxTemperature": 33.0,
+    "minTemperature": 11.0,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2015,
+    "meanTemperature": 24.0,
+    "maxTemperature": 31.8,
+    "minTemperature": 11.2,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2016,
+    "meanTemperature": 24.3,
+    "maxTemperature": 33.3,
+    "minTemperature": 10.6,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2017,
+    "meanTemperature": 24.0,
+    "maxTemperature": 31.8,
+    "minTemperature": 10.3,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2018,
+    "meanTemperature": 23.7,
+    "maxTemperature": 32.2,
+    "minTemperature": 10.1,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2019,
+    "meanTemperature": 24.5,
+    "maxTemperature": 33.0,
+    "minTemperature": 9.9,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2010,
+    "meanTemperature": 17.0,
+    "maxTemperature": 24.7,
+    "minTemperature": 3.3,
+    "frostRiskDays": 18,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2011,
+    "meanTemperature": 16.4,
+    "maxTemperature": 24.5,
+    "minTemperature": 1.9,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2012,
+    "meanTemperature": 16.3,
+    "maxTemperature": 24.9,
+    "minTemperature": 2.5,
+    "frostRiskDays": 25,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2013,
+    "meanTemperature": 16.7,
+    "maxTemperature": 25.0,
+    "minTemperature": 1.5,
+    "frostRiskDays": 24,
+    "frostRiskLevel": "Medium",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2014,
+    "meanTemperature": 16.9,
+    "maxTemperature": 25.7,
+    "minTemperature": 3.7,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2015,
+    "meanTemperature": 16.7,
+    "maxTemperature": 24.5,
+    "minTemperature": 3.9,
+    "frostRiskDays": 14,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2016,
+    "meanTemperature": 17.0,
+    "maxTemperature": 26.0,
+    "minTemperature": 3.3,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2017,
+    "meanTemperature": 16.7,
+    "maxTemperature": 24.5,
+    "minTemperature": 3.0,
+    "frostRiskDays": 16,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2018,
+    "meanTemperature": 16.4,
+    "maxTemperature": 24.9,
+    "minTemperature": 2.8,
+    "frostRiskDays": 19,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2019,
+    "meanTemperature": 17.2,
+    "maxTemperature": 25.7,
+    "minTemperature": 2.6,
+    "frostRiskDays": 15,
+    "frostRiskLevel": "Low",
+    "dataQuality": "lapse-rate-estimate"
+  }
 ]

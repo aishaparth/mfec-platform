@@ -208,10 +208,35 @@ function downloadIntegratedReport(suitabilityData) {
 }
 
 function buildSurveyReportHTML(winemakers) {
+  const total = winemakers.length;
   const tRev  = winemakers.filter(w => w.revenue > 0).reduce((s, w) => s + w.revenue, 0);
   const tCap  = winemakers.reduce((s, w) => s + w.capacity, 0);
   const tAct  = winemakers.reduce((s, w) => s + w.actual, 0);
-  const util  = Math.round(tAct / tCap * 100);
+  const util  = tCap > 0 ? Math.round(tAct / tCap * 100) : 0;
+  const idlePct = 100 - util;
+
+  // District breakdown, sorted by count desc, for the KPI sub-label and the
+  // "equipment facility location" insight.
+  const districtCounts = Object.entries(
+    winemakers.reduce((acc, w) => { acc[w.district] = (acc[w.district] || 0) + 1; return acc; }, {})
+  ).sort((a, b) => b[1] - a[1]);
+  const topDistrict = districtCounts[0];
+  const districtBreakdown = districtCounts.map(([d, c]) => `${c} ${d}`).join(' · ');
+
+  const femaleCount = winemakers.filter(w => w.gender === 'F').length;
+  const femalePct = total > 0 ? Math.round(femaleCount / total * 100) : 0;
+
+  // Barrier frequency across all winemakers' reported barriers[] arrays.
+  const barrierCounts = Object.entries(
+    winemakers.flatMap(w => w.barriers || []).reduce((acc, b) => { acc[b] = (acc[b] || 0) + 1; return acc; }, {})
+  ).sort((a, b) => b[1] - a[1]);
+  const topBarrier = barrierCounts[0];
+
+  const trainedCount = winemakers.filter(w => w.training).length;
+  const trainedPct = total > 0 ? Math.round(trainedCount / total * 100) : 0;
+  const financeBarrierCount = winemakers.filter(w => (w.barriers || []).includes('Finance')).length;
+  const financeBarrierPct = total > 0 ? Math.round(financeBarrierCount / total * 100) : 0;
+
   const rows  = winemakers.map(w => {
     const u = w.capacity > 0 ? Math.round(w.actual / w.capacity * 100) : 0;
     return `<tr>
@@ -251,33 +276,33 @@ function buildSurveyReportHTML(winemakers) {
     @media print{body{padding:16px}}
   </style></head><body>
   <h1>Wine Makers Survey — Meghalaya</h1>
-  <div class="meta">MFEC / DSAI Platform · NEFWIC Survey 2026 · 10 Licensed Winemakers · Generated ${new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' })}</div>
+  <div class="meta">MFEC / DSAI Platform · NEFWIC Survey 2026 · ${total} Licensed Winemakers · Generated ${new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' })}</div>
   <h2>Programme Health Summary</h2>
   <div class="kpi-grid">
-    <div class="kpi" style="background:#F3E5F5;border:1px solid #CE93D8"><div class="num" style="color:#4A148C">10</div><div class="lbl">Licensed Winemakers</div><div class="sub" style="color:#7B1FA2">9 E. Khasi Hills · 1 W. Garo Hills</div></div>
-    <div class="kpi" style="background:#FCE4EC;border:1px solid #F48FB1"><div class="num" style="color:#880E4F">60%</div><div class="lbl">Women-Led</div><div class="sub" style="color:#AD1457">6 of 10 female founders</div></div>
+    <div class="kpi" style="background:#F3E5F5;border:1px solid #CE93D8"><div class="num" style="color:#4A148C">${total}</div><div class="lbl">Licensed Winemakers</div><div class="sub" style="color:#7B1FA2">${districtBreakdown}</div></div>
+    <div class="kpi" style="background:#FCE4EC;border:1px solid #F48FB1"><div class="num" style="color:#880E4F">${femalePct}%</div><div class="lbl">Women-Led</div><div class="sub" style="color:#AD1457">${femaleCount} of ${total} female founders</div></div>
     <div class="kpi" style="background:#E8F5E9;border:1px solid #A5D6A7"><div class="num" style="color:#1B5E20">₹${(tRev/10000000).toFixed(2)} Cr</div><div class="lbl">Combined Revenue</div><div class="sub" style="color:#2E7D32">From ${winemakers.filter(w=>w.revenue>0).length} active producers (FY 2025)</div></div>
     <div class="kpi" style="background:#FBE9E7;border:1px solid #FFAB91"><div class="num" style="color:#E65100">${util}%</div><div class="lbl">Capacity Utilisation</div><div class="sub" style="color:#BF360C">${tAct.toLocaleString()} L of ${tCap.toLocaleString()} L</div></div>
   </div>
-  <p class="note">68,000 L combined installed capacity — major scale-up headroom available with the right support.</p>
+  <p class="note">${tCap.toLocaleString()} L combined installed capacity — major scale-up headroom available with the right support.</p>
   <h2>Actionable Insights for Officials</h2>
   <div class="insight" style="background:#FFF8E1;border-color:#F57F17">
     <div class="urgency" style="color:#E65100">ACT IMMEDIATELY — BIGGEST BOTTLENECK</div>
-    <div class="headline" style="color:#1F2937">Resolve the Pasteur Institute testing delay — it is costing winemakers 4–5 months of revenue</div>
-    <p style="font-size:0.82rem;color:#374151">Every bottle must clear Pasteur Institute quality testing before it can be sold. The current wait time is 4–5 months — a period in which capital is tied up, market windows are missed, and cash flow collapses. This is the single most commonly cited operational barrier across multiple winemakers.</p>
-    <div class="action" style="background:#FFF9C4;color:#F57F17">Establish an expedited testing protocol or a dedicated wine-sector testing lane at the Pasteur Institute. Target: reduce wait to &lt;4 weeks. Explore interim accreditation of a private lab as a short-term bridge.</div>
+    <div class="headline" style="color:#1F2937">Resolve the Pasteur Institute testing delay — it is costing winemakers months of revenue</div>
+    <p style="font-size:0.82rem;color:#374151">Every bottle must clear Pasteur Institute quality testing before it can be sold. Winemakers report multi-month waits — a period in which capital is tied up, market windows are missed, and cash flow collapses. This is an operational barrier reported independently of the equipment/finance barriers below.</p>
+    <div class="action" style="background:#FFF9C4;color:#F57F17">Establish an expedited testing protocol or a dedicated wine-sector testing lane at the Pasteur Institute. Explore interim accreditation of a private lab as a short-term bridge.</div>
   </div>
-  <div class="insight" style="background:#FEE2E2;border-color:#EF4444">
+  ${topBarrier ? `<div class="insight" style="background:#FEE2E2;border-color:#EF4444">
     <div class="urgency" style="color:#B91C1C">HIGH PRIORITY — UNLOCK SCALE</div>
-    <div class="headline" style="color:#1F2937">Equipment access is the #1 barrier — 7 of 10 winemakers cannot scale without it</div>
-    <p style="font-size:0.82rem;color:#374151">Equipment (fermenters, bottling lines, cold rooms) is cited by 7 of 10 winemakers. Most operate home-based setups with 500–5,000 L capacity — well below commercial viability. A shared equipment facility or government-backed equipment loan scheme could immediately unlock the 52% of idle capacity.</p>
-    <div class="action" style="background:#FEF2F2;color:#B91C1C">Design a shared fermentation and bottling facility in East Khasi Hills (9/10 winemakers are here). Alternatively, launch a subsidised equipment loan fund for winemakers earning &lt;₹10L/year.</div>
-  </div>
+    <div class="headline" style="color:#1F2937">${topBarrier[0]} access is the #1 barrier — ${topBarrier[1]} of ${total} winemakers cite it</div>
+    <p style="font-size:0.82rem;color:#374151">${topBarrier[0]} is cited by ${topBarrier[1]} of ${total} winemakers (${Math.round(topBarrier[1]/total*100)}%). Most operate home-based setups well below commercial capacity. A shared facility or government-backed loan scheme could help unlock the ${idlePct}% of currently idle capacity (${(tCap-tAct).toLocaleString()} L of ${tCap.toLocaleString()} L installed).</p>
+    <div class="action" style="background:#FEF2F2;color:#B91C1C">Design a shared fermentation and bottling facility in ${topDistrict ? topDistrict[0] : 'the leading district'} (${topDistrict ? topDistrict[1] : 0}/${total} winemakers are here). Alternatively, launch a subsidised equipment loan fund for winemakers earning &lt;₹10L/year.</div>
+  </div>` : ''}
   <div class="insight" style="background:#EFF6FF;border-color:#3B82F6">
     <div class="urgency" style="color:#1D4ED8">PROGRAMME GAP — FINANCE ACCESS</div>
-    <div class="headline" style="color:#1F2937">Finance access improved only 20% post-MFEC — far behind skills (80%) and market access (70%)</div>
-    <p style="font-size:0.82rem;color:#374151">MFEC training has been highly effective for technical skills (80% improvement) and market access (70%). But only 20% of winemakers report better access to finance — meaning the programme is building skills without the capital to act on them. Without credit, winemakers cannot buy fruit in bulk, invest in packaging, or expand into premium markets.</p>
-    <div class="action" style="background:#DBEAFE;color:#1D4ED8">Introduce a wine-sector specific credit guarantee scheme or link winemakers to SHG (Self-Help Group) credit facilities. Priority: winemakers with proven revenue (&gt;₹5L) but zero access to institutional finance.</div>
+    <div class="headline" style="color:#1F2937">${financeBarrierPct}% still cite Finance as a barrier despite ${trainedPct}% having received MFEC training</div>
+    <p style="font-size:0.82rem;color:#374151">${trainedCount} of ${total} winemakers (${trainedPct}%) have received MFEC/NEFWIC training, but ${financeBarrierCount} of ${total} (${financeBarrierPct}%) still list Finance among their barriers — meaning training reach has outpaced credit access. Without capital, winemakers cannot buy fruit in bulk, invest in packaging, or expand into premium markets.</p>
+    <div class="action" style="background:#DBEAFE;color:#1D4ED8">Introduce a wine-sector specific credit guarantee scheme or link winemakers to SHG (Self-Help Group) credit facilities. Priority: winemakers with proven revenue (&gt;₹5L) but Finance still listed as a barrier.</div>
   </div>
   <h2>All Winemakers — Enterprise Profile</h2>
   <table>
@@ -515,11 +540,11 @@ export default function WineFruits() {
     : `⚡ Composite · ${activeLayers.length} layers`;
 
   const legendItems = [
-    { color: '#1B5E20', label: activeLayers.length > 1 ? 'Excellent on all layers (80–100)' : 'High (75–100)' },
-    { color: '#388E3C', label: activeLayers.length > 1 ? 'Strong composite (60–79)'         : 'Good (60–74)' },
-    { color: '#8BC34A', label: activeLayers.length > 1 ? 'Moderate (50–59)'                 : 'Medium (50–59)' },
-    { color: '#FDD835', label: activeLayers.length > 1 ? 'Weak on 1+ layers (40–49)'        : 'Low (40–49)' },
-    { color: '#E53935', label: activeLayers.length > 1 ? 'Poor — fails on multiple (<40)'   : 'Very Low (<40)' },
+    { color: '#F5A3A4', label: activeLayers.length > 1 ? 'Excellent on all layers (80–100)' : 'High (75–100)' },
+    { color: '#8CC6D9', label: activeLayers.length > 1 ? 'Strong composite (60–79)'         : 'Good (60–74)' },
+    { color: '#C4A8E8', label: activeLayers.length > 1 ? 'Moderate (50–59)'                 : 'Medium (50–59)' },
+    { color: '#AFD3B7', label: activeLayers.length > 1 ? 'Weak on 1+ layers (40–49)'        : 'Low (40–49)' },
+    { color: '#F9E68C', label: activeLayers.length > 1 ? 'Poor — fails on multiple (<40)'   : 'Very Low (<40)' },
   ];
 
   // ── Enterprise map functions ──────────────────────────────────────────────

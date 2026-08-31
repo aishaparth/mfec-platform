@@ -53,7 +53,9 @@ export default function CropHealth() {
     const d = ndviDataLive.find(n => n.district === feature.properties.district);
     if (!d) return '#ccc';
     if (activeLayer === 'ndvi') return getNDVIColor(d.ndvi);
-    return d.ndwi >= 0.35 ? '#1565C0' : d.ndwi >= 0.28 ? '#64B5F6' : d.ndwi >= 0.22 ? '#FFB74D' : '#E53935';
+    // Thresholds match the real class-weighted NDWI range (see derive.js
+    // moistureStress) — not the old placeholder's positive 0.2-0.35 range.
+    return d.ndwi >= -0.09 ? '#1565C0' : d.ndwi >= -0.14 ? '#64B5F6' : d.ndwi >= -0.19 ? '#FFB74D' : '#E53935';
   };
 
   const popupFn = (feature) => {
@@ -81,10 +83,10 @@ export default function CropHealth() {
     { color: '#FDD835', label: 'Very Low (<0.50)' },
   ];
   const ndwiLegend = [
-    { color: '#1565C0', label: 'Low Stress (NDWI ≥0.35)' },
-    { color: '#64B5F6', label: 'Moderate Stress (0.28–0.34)' },
-    { color: '#FFB74D', label: 'High Stress (0.22–0.27)' },
-    { color: '#E53935', label: 'Severe Stress (<0.22)' },
+    { color: '#1565C0', label: 'Low Stress (NDWI ≥-0.09)' },
+    { color: '#64B5F6', label: 'Moderate Stress (-0.14 to -0.09)' },
+    { color: '#FFB74D', label: 'High Stress (-0.19 to -0.14)' },
+    { color: '#E53935', label: 'Severe Stress (<-0.19)' },
   ];
 
   const monthlyData = MONTHS.map((m, i) => {
@@ -218,8 +220,9 @@ export default function CropHealth() {
                       { label: 'Crop ha',  value: selectedData.buckwheatCoverHa >= 1000
                                                     ? `${(selectedData.buckwheatCoverHa/1000).toFixed(1)}k`
                                                     : selectedData.buckwheatCoverHa,                          color: '#E65100' },
-                      { label: 'Δ Season', value: `${selectedData.ndvi >= selectedData.prevSeasonNDVI ? '+' : ''}${(selectedData.ndvi - selectedData.prevSeasonNDVI).toFixed(2)}`,
-                                                                                                              color: selectedData.ndvi >= selectedData.prevSeasonNDVI ? '#2E7D32' : '#C62828' },
+                      { label: 'Δ Season', value: selectedData.prevSeasonNDVI == null ? 'N/A'
+                                                    : `${selectedData.ndvi >= selectedData.prevSeasonNDVI ? '+' : ''}${(selectedData.ndvi - selectedData.prevSeasonNDVI).toFixed(2)}`,
+                                                                                                              color: selectedData.prevSeasonNDVI == null ? '#9CA3AF' : (selectedData.ndvi >= selectedData.prevSeasonNDVI ? '#2E7D32' : '#C62828') },
                     ].map(({ label, value, color }) => (
                       <div key={label} style={{ background: '#F0FAF0', borderRadius: 7, padding: '6px 6px', textAlign: 'center', border: '1px solid #D1FAE5' }}>
                         <div style={{ fontSize: '0.58rem', color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.2px', marginBottom: 2 }}>{label}</div>
@@ -342,6 +345,28 @@ export default function CropHealth() {
         </div>
       </section>
 
+      {/* ── NDVI Change Animation ───────────────────────────── */}
+      <section className="section-sm" style={{ background: '#fff' }}>
+        <div className="container">
+          <h2 className="section-title">NDVI Change 2019–2026</h2>
+          <div className="divider" style={{ width: 56, height: 4, background: 'linear-gradient(90deg, #004D40, #66BB6A)', borderRadius: 2, margin: '10px 0 20px' }} />
+          <p style={{ color: 'var(--text-mid)', fontSize: '0.88rem', marginBottom: 16 }}>
+            Google Earth Engine time-series change-detection animation showing vegetation index change across Meghalaya, 2019–2026.
+          </p>
+          <div className="card" style={{ padding: 12, textAlign: 'center' }}>
+            <img
+              src="/media/ndvi_change_2019_2026.gif"
+              alt="NDVI time-series change detection animation, 2019 to 2026, Meghalaya"
+              loading="lazy"
+              style={{ maxWidth: '100%', borderRadius: 8, border: '1px solid #E0F2F1' }}
+            />
+          </div>
+          <p className="source-note" style={{ marginTop: 12 }}>
+            Source: Google Earth Engine NDVI time-series change-detection composite (2019–2026). Large file (~35 MB) — may take a moment to load.
+          </p>
+        </div>
+      </section>
+
       {/* ── Summary Table ───────────────────────────────────── */}
       <section className="section" style={{ background: '#fff' }}>
         <div className="container">
@@ -377,9 +402,13 @@ export default function CropHealth() {
                     <td>{d.vegetationCoverPct}%</td>
                     <td>{d.buckwheatCoverHa.toLocaleString()}</td>
                     <td>
-                      <span style={{ fontWeight: 600, color: d.ndvi >= d.prevSeasonNDVI ? '#1B5E20' : '#C62828' }}>
-                        {d.ndvi >= d.prevSeasonNDVI ? '↑' : '↓'} {Math.abs(d.ndvi - d.prevSeasonNDVI).toFixed(2)}
-                      </span>
+                      {d.prevSeasonNDVI == null ? (
+                        <span style={{ color: '#9CA3AF' }}>N/A</span>
+                      ) : (
+                        <span style={{ fontWeight: 600, color: d.ndvi >= d.prevSeasonNDVI ? '#1B5E20' : '#C62828' }}>
+                          {d.ndvi >= d.prevSeasonNDVI ? '↑' : '↓'} {Math.abs(d.ndvi - d.prevSeasonNDVI).toFixed(2)}
+                        </span>
+                      )}
                     </td>
                     <td>
                       <span className="suit-badge" style={{

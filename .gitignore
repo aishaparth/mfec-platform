@@ -6,3 +6,19 @@ dist/
 .vercel
 .env*
 backend/src/data/uploads/
+
+# Local source material for the admin recompute scripts (raw rasters/
+# shapefiles/GBIF dump, ~630GB) — not needed for the deployed app, and far
+# too large for git regardless.
+/data/
+
+# Real farmer PII (names, ages, GPS) from the raw Kobo survey exports —
+# parsed/derived outputs (active_farmers.json etc.) are committed separately
+# without these raw PII fields.
+/FromKerlang/
+
+# Reference/source material not used by the running app.
+/Presentation_Materials/
+/Meghalaya_CWSI_Annual_Animation.mp4
+/NDVI_2026_JSfile.txt
+/frontend.zip
