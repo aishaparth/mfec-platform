@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, Legend, CartesianGrid } from 'recharts';
 import MeghalayaMap from '../components/MeghalayaMap';
 import { ndviData, getNDVIColor, lulcData } from '../data/districtData';
+import { useData, latestByDistrict } from '../context/DataContext';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -17,18 +18,48 @@ const STRESS_COLORS = { None: '#1B5E20', Low: '#388E3C', Medium: '#F9A825', High
 const DISTRICT_COLORS = ['#1B5E20', '#2196F3', '#FF9800', '#9C27B0', '#F44336'];
 
 export default function CropHealth() {
+  const { ndviYearly, ndwiYearly, lulcYearly } = useData();
   const [activeLayer, setActiveLayer] = useState('ndvi');
   const [selectedDistrict, setSelectedDistrict] = useState('East Khasi Hills');
 
+  // Old ndviData rows carried NDVI + NDWI + buckwheatCoverHa together; the new
+  // schema splits these into ndviYearly/ndwiYearly/lulcYearly — merge them back
+  // into the same shape so the rest of this page's render logic stays untouched.
+  const ndviDataLive = ndviData.map(d => {
+    const n = latestByDistrict(ndviYearly, d.district);
+    const w = latestByDistrict(ndwiYearly, d.district);
+    const l = latestByDistrict(lulcYearly, d.district);
+    return {
+      ...d,
+      season:             (n && n.season) || d.season,
+      ndvi:               (n && n.ndvi) ?? d.ndvi,
+      ndviClass:          (n && n.ndviClass) || d.ndviClass,
+      healthStatus:       (n && n.healthStatus) || d.healthStatus,
+      vegetationCoverPct: (n && n.vegetationCoverPct) ?? d.vegetationCoverPct,
+      anomalyFlag:        n ? (n.anomalyFlag === true || n.anomalyFlag === 'true') : d.anomalyFlag,
+      prevSeasonNDVI:     (n && n.prevSeasonNDVI) ?? d.prevSeasonNDVI,
+      ndwi:               (w && w.ndwi) ?? d.ndwi,
+      moistureStress:     (w && w.moistureStress) || d.moistureStress,
+      buckwheatCoverHa:   (l && l.buckwheatCoverHa) ?? d.buckwheatCoverHa,
+    };
+  });
+
+  const lulcDataLive = lulcData.map(d => {
+    const l = latestByDistrict(lulcYearly, d.district);
+    return l ? { ...d, ...l } : d;
+  });
+
   const colorFn = (feature) => {
-    const d = ndviData.find(n => n.district === feature.properties.district);
+    const d = ndviDataLive.find(n => n.district === feature.properties.district);
     if (!d) return '#ccc';
     if (activeLayer === 'ndvi') return getNDVIColor(d.ndvi);
-    return d.ndwi >= 0.35 ? '#1565C0' : d.ndwi >= 0.28 ? '#64B5F6' : d.ndwi >= 0.22 ? '#FFB74D' : '#E53935';
+    // Thresholds match the real class-weighted NDWI range (see derive.js
+    // moistureStress) — not the old placeholder's positive 0.2-0.35 range.
+    return d.ndwi >= -0.09 ? '#1565C0' : d.ndwi >= -0.14 ? '#64B5F6' : d.ndwi >= -0.19 ? '#FFB74D' : '#E53935';
   };
 
   const popupFn = (feature) => {
-    const d = ndviData.find(n => n.district === feature.properties.district);
+    const d = ndviDataLive.find(n => n.district === feature.properties.district);
     const p = feature.properties;
     if (!d) return `<div class="district-popup"><h3>${p.district}</h3></div>`;
     return `
@@ -52,10 +83,10 @@ export default function CropHealth() {
     { color: '#FDD835', label: 'Very Low (<0.50)' },
   ];
   const ndwiLegend = [
-    { color: '#1565C0', label: 'Low Stress (NDWI ≥0.35)' },
-    { color: '#64B5F6', label: 'Moderate Stress (0.28–0.34)' },
-    { color: '#FFB74D', label: 'High Stress (0.22–0.27)' },
-    { color: '#E53935', label: 'Severe Stress (<0.22)' },
+    { color: '#1565C0', label: 'Low Stress (NDWI ≥-0.09)' },
+    { color: '#64B5F6', label: 'Moderate Stress (-0.14 to -0.09)' },
+    { color: '#FFB74D', label: 'High Stress (-0.19 to -0.14)' },
+    { color: '#E53935', label: 'Severe Stress (<-0.19)' },
   ];
 
   const monthlyData = MONTHS.map((m, i) => {
@@ -65,19 +96,19 @@ export default function CropHealth() {
   });
   const districtKeys = Object.keys(MONTHLY_NDVI);
 
-  const selectedData  = ndviData.find(d => d.district === selectedDistrict);
-  const selectedLulc  = lulcData.find(d => d.district === selectedDistrict);
-  const anomalyDistricts = ndviData.filter(d => d.anomalyFlag);
-  const totalCoverHa = ndviData.reduce((sum, d) => sum + d.buckwheatCoverHa, 0);
-  const goodOrBetterCount = ndviData.filter(d => d.healthStatus === 'Excellent' || d.healthStatus === 'Good').length;
-  const highStressCount = ndviData.filter(d => d.moistureStress === 'High').length;
+  const selectedData  = ndviDataLive.find(d => d.district === selectedDistrict);
+  const selectedLulc  = lulcDataLive.find(d => d.district === selectedDistrict);
+  const anomalyDistricts = ndviDataLive.filter(d => d.anomalyFlag);
+  const totalCoverHa = ndviDataLive.reduce((sum, d) => sum + d.buckwheatCoverHa, 0);
+  const goodOrBetterCount = ndviDataLive.filter(d => d.healthStatus === 'Excellent' || d.healthStatus === 'Good').length;
+  const highStressCount = ndviDataLive.filter(d => d.moistureStress === 'High').length;
 
   return (
     <div>
       {/* ── Page Header ─────────────────────────────────────── */}
       <div className="page-header" style={{ borderTop: '4px solid #00897B', background: "linear-gradient(135deg, rgba(232,245,233,0.70) 0%, rgba(241,248,233,0.70) 60%, rgba(250,255,248,0.70) 100%), url('/images/crop-health-aerial.jpg') center/cover no-repeat" }}>
         <div className="container">
-          <div className="badge">Sentinel-2 & MODIS · {ndviData[0]?.season}</div>
+          <div className="badge">Sentinel-2 & MODIS · {ndviDataLive[0]?.season}</div>
           <h1>🛰 Crop Health Assessment (NDVI & NDWI)</h1>
           <p>Sentinel-2 and MODIS multispectral analysis for vegetation health (NDVI) and moisture stress (NDWI) across Meghalaya's buckwheat cultivation areas.</p>
         </div>
@@ -133,7 +164,7 @@ export default function CropHealth() {
                   onDistrictClick={d => setSelectedDistrict(d)}
                 />
               </div>
-              <p className="source-note">Sentinel-2 MSI & MODIS MOD13Q1 · 10m · Google Earth Engine · {ndviData[0]?.season} · Click district to select</p>
+              <p className="source-note">Sentinel-2 MSI & MODIS MOD13Q1 · 10m · Google Earth Engine · {ndviDataLive[0]?.season} · Click district to select</p>
             </div>
 
             {/* Right panel — sticky, district list + inline detail */}
@@ -142,7 +173,7 @@ export default function CropHealth() {
               {/* District list — compact, scrollable */}
               <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#00695C', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 6 }}>District Health Status</div>
               <div style={{ maxHeight: 220, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3, paddingRight: 2 }}>
-                {[...ndviData].sort((a, b) => b.ndvi - a.ndvi).map(d => (
+                {[...ndviDataLive].sort((a, b) => b.ndvi - a.ndvi).map(d => (
                   <div key={d.district}
                     onClick={() => setSelectedDistrict(d.district)}
                     style={{
@@ -189,8 +220,9 @@ export default function CropHealth() {
                       { label: 'Crop ha',  value: selectedData.buckwheatCoverHa >= 1000
                                                     ? `${(selectedData.buckwheatCoverHa/1000).toFixed(1)}k`
                                                     : selectedData.buckwheatCoverHa,                          color: '#E65100' },
-                      { label: 'Δ Season', value: `${selectedData.ndvi >= selectedData.prevSeasonNDVI ? '+' : ''}${(selectedData.ndvi - selectedData.prevSeasonNDVI).toFixed(2)}`,
-                                                                                                              color: selectedData.ndvi >= selectedData.prevSeasonNDVI ? '#2E7D32' : '#C62828' },
+                      { label: 'Δ Season', value: selectedData.prevSeasonNDVI == null ? 'N/A'
+                                                    : `${selectedData.ndvi >= selectedData.prevSeasonNDVI ? '+' : ''}${(selectedData.ndvi - selectedData.prevSeasonNDVI).toFixed(2)}`,
+                                                                                                              color: selectedData.prevSeasonNDVI == null ? '#9CA3AF' : (selectedData.ndvi >= selectedData.prevSeasonNDVI ? '#2E7D32' : '#C62828') },
                     ].map(({ label, value, color }) => (
                       <div key={label} style={{ background: '#F0FAF0', borderRadius: 7, padding: '6px 6px', textAlign: 'center', border: '1px solid #D1FAE5' }}>
                         <div style={{ fontSize: '0.58rem', color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.2px', marginBottom: 2 }}>{label}</div>
@@ -296,12 +328,12 @@ export default function CropHealth() {
               <h3 style={{ fontFamily: 'var(--font-heading)', color: '#004D40', marginBottom: 4 }}>Buckwheat Cultivation Area by District</h3>
               <p className="text-muted text-sm" style={{ marginBottom: 20 }}>Mapped cultivation area (hectares) · Satellite-derived LULC</p>
               <ResponsiveContainer width="100%" height={280}>
-                <BarChart data={[...ndviData].sort((a, b) => b.buckwheatCoverHa - a.buckwheatCoverHa)} margin={{ top: 5, right: 10, bottom: 75, left: 35 }}>
+                <BarChart data={[...ndviDataLive].sort((a, b) => b.buckwheatCoverHa - a.buckwheatCoverHa)} margin={{ top: 5, right: 10, bottom: 75, left: 35 }}>
                   <XAxis dataKey="district" angle={-35} textAnchor="end" interval={0} tick={{ fontSize: 10 }} label={{ value: 'District', position: 'insideBottom', offset: -20, style: { fontSize: 11, fill: '#666' } }} />
                   <YAxis tick={{ fontSize: 11 }} label={{ value: 'Buckwheat Area (ha)', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fontSize: 11, fill: '#666' } }} />
                   <Tooltip formatter={(v) => [`${v.toLocaleString()} ha`]} />
                   <Bar dataKey="buckwheatCoverHa" name="Area (ha)" radius={[4, 4, 0, 0]}>
-                    {[...ndviData].sort((a, b) => b.buckwheatCoverHa - a.buckwheatCoverHa).map(d => (
+                    {[...ndviDataLive].sort((a, b) => b.buckwheatCoverHa - a.buckwheatCoverHa).map(d => (
                       <Cell key={d.district} fill={getNDVIColor(d.ndvi)} />
                     ))}
                   </Bar>
@@ -310,6 +342,28 @@ export default function CropHealth() {
               <p className="source-note">Sentinel-2 LULC classification · MFEC field survey validation</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── NDVI Change Animation ───────────────────────────── */}
+      <section className="section-sm" style={{ background: '#fff' }}>
+        <div className="container">
+          <h2 className="section-title">NDVI Change 2019–2026</h2>
+          <div className="divider" style={{ width: 56, height: 4, background: 'linear-gradient(90deg, #004D40, #66BB6A)', borderRadius: 2, margin: '10px 0 20px' }} />
+          <p style={{ color: 'var(--text-mid)', fontSize: '0.88rem', marginBottom: 16 }}>
+            Google Earth Engine time-series change-detection animation showing vegetation index change across Meghalaya, 2019–2026.
+          </p>
+          <div className="card" style={{ padding: 12, textAlign: 'center' }}>
+            <img
+              src="/media/ndvi_change_2019_2026.gif"
+              alt="NDVI time-series change detection animation, 2019 to 2026, Meghalaya"
+              loading="lazy"
+              style={{ maxWidth: '100%', borderRadius: 8, border: '1px solid #E0F2F1' }}
+            />
+          </div>
+          <p className="source-note" style={{ marginTop: 12 }}>
+            Source: Google Earth Engine NDVI time-series change-detection composite (2019–2026). Large file (~35 MB) — may take a moment to load.
+          </p>
         </div>
       </section>
 
@@ -334,7 +388,7 @@ export default function CropHealth() {
                 </tr>
               </thead>
               <tbody>
-                {[...ndviData].sort((a, b) => b.ndvi - a.ndvi).map(d => (
+                {[...ndviDataLive].sort((a, b) => b.ndvi - a.ndvi).map(d => (
                   <tr key={d.district}>
                     <td style={{ fontWeight: 600 }}>{d.district}{d.anomalyFlag && <span style={{ color: '#C62828', marginLeft: 6 }}>⚠</span>}</td>
                     <td><span style={{ fontWeight: 700, color: getNDVIColor(d.ndvi) }}>{d.ndvi}</span></td>
@@ -348,9 +402,13 @@ export default function CropHealth() {
                     <td>{d.vegetationCoverPct}%</td>
                     <td>{d.buckwheatCoverHa.toLocaleString()}</td>
                     <td>
-                      <span style={{ fontWeight: 600, color: d.ndvi >= d.prevSeasonNDVI ? '#1B5E20' : '#C62828' }}>
-                        {d.ndvi >= d.prevSeasonNDVI ? '↑' : '↓'} {Math.abs(d.ndvi - d.prevSeasonNDVI).toFixed(2)}
-                      </span>
+                      {d.prevSeasonNDVI == null ? (
+                        <span style={{ color: '#9CA3AF' }}>N/A</span>
+                      ) : (
+                        <span style={{ fontWeight: 600, color: d.ndvi >= d.prevSeasonNDVI ? '#1B5E20' : '#C62828' }}>
+                          {d.ndvi >= d.prevSeasonNDVI ? '↑' : '↓'} {Math.abs(d.ndvi - d.prevSeasonNDVI).toFixed(2)}
+                        </span>
+                      )}
                     </td>
                     <td>
                       <span className="suit-badge" style={{
@@ -365,7 +423,7 @@ export default function CropHealth() {
             </table>
           </div>
           <p className="source-note" style={{ marginTop: 12 }}>
-            Source: Sentinel-2 MSI (ESA Copernicus) & MODIS MOD13Q1 (NASA) · 10m spatial resolution · Google Earth Engine · {ndviData[0]?.season}
+            Source: Sentinel-2 MSI (ESA Copernicus) & MODIS MOD13Q1 (NASA) · 10m spatial resolution · Google Earth Engine · {ndviDataLive[0]?.season}
           </p>
         </div>
       </section>

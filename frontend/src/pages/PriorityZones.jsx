@@ -1,13 +1,24 @@
 import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import MeghalayaMap from '../components/MeghalayaMap';
-import { suitabilityData, priorityBlocks, getSuitColor, getSuitClass, getSuitBadgeStyle } from '../data/districtData';
+import { getSuitColor, getSuitClass, getSuitBadgeStyle } from '../data/districtData';
+import { useData } from '../context/DataContext';
 
 const DISTRICT_ORDER = ['East Khasi Hills', 'West Khasi Hills', 'West Jaintia Hills', 'South West Khasi Hills', 'Eastern West Khasi Hills', 'East Jaintia Hills', 'Ri Bhoi', 'North Garo Hills', 'East Garo Hills', 'West Garo Hills', 'South Garo Hills', 'South West Garo Hills'];
 
 export default function PriorityZones() {
+  const { suitabilityData, blockPriority } = useData();
   const [selectedDistrict, setSelectedDistrict] = useState('East Khasi Hills');
   const selectedSuit = suitabilityData.find(d => d.district === selectedDistrict);
+
+  // blockPriority (real, from suitability_model.py's block-level zonal stats
+  // + real farmer counts) is a flat array — group by district to match the
+  // page's per-district rendering, sorted by combinedScore like the backend
+  // already sorts it.
+  const priorityBlocks = {};
+  blockPriority.forEach(b => {
+    (priorityBlocks[b.district] = priorityBlocks[b.district] || []).push(b);
+  });
   const blocks = priorityBlocks[selectedDistrict] || [];
 
   const colorFn = (feature) => {
@@ -20,28 +31,32 @@ export default function PriorityZones() {
     const p = feature.properties;
     if (!d) return `<div class="district-popup"><h3>${p.district}</h3></div>`;
     const blks = priorityBlocks[p.district] || [];
-    const blockList = blks.map((b, i) => `<div class="popup-row"><span class="popup-label">#${i + 1} ${b.block}</span><span class="popup-val">${b.score}/100</span></div>`).join('');
+    const blockList = blks.slice(0, 5).map((b, i) => `<div class="popup-row"><span class="popup-label">#${i + 1} ${b.block}</span><span class="popup-val">${b.combinedScore}/100</span></div>`).join('');
     return `
       <div class="district-popup">
         <h3>${p.district}</h3>
         <p class="hq">HQ: ${p.hq} · Overall Rank #${d.overallRank}</p>
         <p style="font-weight:700;font-size:0.78rem;color:var(--primary);margin:8px 0 4px">Top 5 Priority Blocks:</p>
-        ${blockList}
+        ${blockList || '<div class="popup-row" style="color:#9CA3AF">No real block data for this district yet</div>'}
       </div>`;
   };
 
   const legend = [
-    { color: '#1B5E20', label: 'High Priority (Score ≥75)' },
-    { color: '#388E3C', label: 'Good Priority (60–74)' },
-    { color: '#8BC34A', label: 'Medium Priority (50–59)' },
-    { color: '#FDD835', label: 'Low Priority (40–49)' },
-    { color: '#E53935', label: 'Very Low (<40)' },
+    { color: '#F5A3A4', label: 'High Priority (Score ≥75)' },
+    { color: '#8CC6D9', label: 'Good Priority (60–74)' },
+    { color: '#C4A8E8', label: 'Medium Priority (50–59)' },
+    { color: '#AFD3B7', label: 'Low Priority (40–49)' },
+    { color: '#F9E68C', label: 'Very Low (<40)' },
   ];
 
   // All blocks flattened for top 10 chart
   const allBlocks = DISTRICT_ORDER.flatMap(d =>
     (priorityBlocks[d] || []).map(b => ({ ...b, district: d, districtShort: d.split(' ').slice(-2).join(' ') }))
-  ).sort((a, b) => b.score - a.score).slice(0, 15);
+  ).sort((a, b) => b.combinedScore - a.combinedScore).slice(0, 15);
+
+  const topBlock = [...blockPriority].sort((a, b) => b.combinedScore - a.combinedScore)[0];
+  const highSuitAreaKm2 = blockPriority.filter(b => b.combinedScore >= 75).reduce((s, b) => s + (b.areaSqKm || 0), 0);
+  const highSuitDistrictCount = new Set(suitabilityData.filter(d => d.buckwheat >= 70).map(d => d.district)).size;
 
   return (
     <div>
@@ -58,22 +73,22 @@ export default function PriorityZones() {
         <div className="container">
           <div className="stats-row">
             <div className="stat-card" style={{ borderTop: '4px solid var(--gold)' }}>
-              <div className="stat-value" style={{ color: 'var(--gold)' }}>46</div>
+              <div className="stat-value" style={{ color: 'var(--gold)' }}>{blockPriority.length}</div>
               <div className="stat-label">Total Blocks Mapped</div>
               <div className="stat-note">Blocks_46 shapefile · 12 districts</div>
             </div>
             <div className="stat-card" style={{ borderTop: '4px solid var(--primary)' }}>
-              <div className="stat-value" style={{ color: 'var(--primary)' }}>Mawlai</div>
+              <div className="stat-value" style={{ color: 'var(--primary)' }}>{topBlock ? topBlock.block : '—'}</div>
               <div className="stat-label">Highest Scoring Block</div>
-              <div className="stat-note">E. Khasi Hills – Score 92/100</div>
+              <div className="stat-note">{topBlock ? `${topBlock.district} – Score ${topBlock.combinedScore}/100` : 'Recompute suitability to populate'}</div>
             </div>
             <div className="stat-card" style={{ borderTop: '4px solid #1565C0', background: '#E3F2FD' }}>
-              <div className="stat-value" style={{ color: '#1565C0' }}>6,430</div>
+              <div className="stat-value" style={{ color: '#1565C0' }}>{highSuitAreaKm2.toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
               <div className="stat-label">High Suitability Area (km²)</div>
               <div className="stat-note">Score ≥75 across all blocks</div>
             </div>
             <div className="stat-card" style={{ borderTop: '4px solid #7B1FA2', background: '#F3E5F5' }}>
-              <div className="stat-value" style={{ color: '#7B1FA2' }}>5</div>
+              <div className="stat-value" style={{ color: '#7B1FA2' }}>{highSuitDistrictCount}</div>
               <div className="stat-label">High Suitability Districts</div>
               <div className="stat-note">Score ≥70 for buckwheat</div>
             </div>
@@ -139,10 +154,10 @@ export default function PriorityZones() {
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: 600, fontSize: '0.78rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{b.block}</div>
                         <div style={{ height: 4, background: '#F3F4F6', borderRadius: 2, marginTop: 3 }}>
-                          <div style={{ height: '100%', width: `${b.score}%`, background: getSuitColor(b.score), borderRadius: 2 }} />
+                          <div style={{ height: '100%', width: `${b.combinedScore}%`, background: getSuitColor(b.combinedScore), borderRadius: 2 }} />
                         </div>
                       </div>
-                      <span style={{ fontWeight: 700, color: getSuitColor(b.score), fontSize: '0.85rem', flexShrink: 0 }}>{b.score}</span>
+                      <span style={{ fontWeight: 700, color: getSuitColor(b.combinedScore), fontSize: '0.85rem', flexShrink: 0 }}>{b.combinedScore}</span>
                     </div>
                   ))}
                 </div>
@@ -168,8 +183,8 @@ export default function PriorityZones() {
                 <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} label={{ value: 'Suitability Score (0–100)', position: 'insideBottom', offset: -10, style: { fontSize: 11, fill: '#666' } }} />
                 <YAxis type="category" dataKey="block" tick={{ fontSize: 11 }} width={115} label={{ value: 'Block', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fontSize: 11, fill: '#666' }, offset: 10 }} />
                 <Tooltip formatter={(v, n, p) => [`${v}/100`, `${p.payload.districtShort}`]} />
-                <Bar dataKey="score" name="Priority Score" radius={[0, 4, 4, 0]}>
-                  {allBlocks.map(b => <Cell key={b.block + b.district} fill={getSuitColor(b.score)} />)}
+                <Bar dataKey="combinedScore" name="Priority Score" radius={[0, 4, 4, 0]}>
+                  {allBlocks.map(b => <Cell key={b.block + b.district} fill={getSuitColor(b.combinedScore)} />)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -198,8 +213,8 @@ export default function PriorityZones() {
                       <td><span style={{ fontWeight: 600, color: 'var(--text-mid)' }}>#{bi + 1}</span></td>
                       <td>{b.block}</td>
                       <td style={{ color: 'var(--text-light)', fontSize: '0.85rem' }}>{b.areaSqKm?.toFixed(0)} km²</td>
-                      <td><span style={{ fontWeight: 700, color: getSuitColor(b.score) }}>{b.score}/100</span></td>
-                      <td><span className="suit-badge" style={getSuitBadgeStyle(b.score)}>{getSuitClass(b.score)}</span></td>
+                      <td><span style={{ fontWeight: 700, color: getSuitColor(b.combinedScore) }}>{b.combinedScore}/100</span></td>
+                      <td><span className="suit-badge" style={getSuitBadgeStyle(b.combinedScore)}>{getSuitClass(b.combinedScore)}</span></td>
                     </tr>
                   ));
                 })}

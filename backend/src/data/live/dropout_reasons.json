@@ -1,74 +1,137 @@
 [
   {
-    "reason": "No technical guidance / extension support",
-    "count": 141,
-    "pct": 78.3,
+    "reason": "Lack of technical guidance",
+    "count": 140,
+    "pct": 77.3,
     "category": "support",
     "color": "#DC2626",
     "actionable": true,
-    "action": "Deploy crop-stage technical visits in Priority 1 districts"
+    "action": "Address: Lack of technical guidance"
   },
   {
-    "reason": "No guaranteed buyer / offtake",
-    "count": 128,
-    "pct": 71.1,
+    "reason": "Low or unstable market price",
+    "count": 108,
+    "pct": 59.7,
     "category": "market",
     "color": "#D97706",
     "actionable": true,
-    "action": "Secure committed buyers and communicate MSP before restarting seed supply"
+    "action": "Address: Low or unstable market price"
   },
   {
-    "reason": "Low price realisation",
-    "count": 97,
-    "pct": 53.9,
+    "reason": "Lack of buyer",
+    "count": 88,
+    "pct": 48.6,
     "category": "market",
     "color": "#F59E0B",
     "actionable": true,
-    "action": "Establish transparent price discovery mechanism and aggregation through BRIC hubs"
+    "action": "Address: Lack of buyer"
   },
   {
-    "reason": "Crop loss / weather damage",
-    "count": 72,
-    "pct": 40,
+    "reason": "Climate/weather risk",
+    "count": 73,
+    "pct": 40.3,
     "category": "climate",
     "color": "#7C3AED",
     "actionable": true,
-    "action": "Introduce crop insurance and climate-resilient variety trials"
+    "action": "Address: Climate/weather risk"
   },
   {
-    "reason": "Lack of improved seed varieties",
-    "count": 54,
-    "pct": 30,
-    "category": "inputs",
+    "reason": "Better alternative crop",
+    "count": 68,
+    "pct": 37.6,
+    "category": "substitution",
     "color": "#0891B2",
     "actionable": true,
-    "action": "Prioritise improved variety distribution (VL-7, PRB-1) through BRIC seed banks"
+    "action": "Address: Better alternative crop"
   },
   {
-    "reason": "Shifted to other crops (substitution)",
-    "count": 43,
-    "pct": 23.9,
-    "category": "substitution",
-    "color": "#059669",
-    "actionable": false,
-    "action": "Demonstrate comparative economics — buckwheat vs broom grass vs potato"
-  },
-  {
-    "reason": "No collective / group farming support",
-    "count": 38,
-    "pct": 21.1,
+    "reason": "Labour shortage",
+    "count": 65,
+    "pct": 35.9,
     "category": "support",
+    "color": "#059669",
+    "actionable": true,
+    "action": "Address: Labour shortage"
+  },
+  {
+    "reason": "Others (specify)",
+    "count": 56,
+    "pct": 30.9,
+    "category": "other",
     "color": "#BE185D",
     "actionable": true,
-    "action": "Form Farmer Interest Groups (FIGs) as BRIC spoke coordinators"
+    "action": "Address: Others (specify)"
   },
   {
-    "reason": "Pest and disease pressure",
-    "count": 22,
-    "pct": 12.2,
-    "category": "inputs",
+    "reason": "Lack of irrigation / water availability issue",
+    "count": 48,
+    "pct": 26.5,
+    "category": "land",
     "color": "#92400E",
-    "actionable": false,
-    "action": "Include IPM training in technical visit curriculum"
+    "actionable": true,
+    "action": "Address: Lack of irrigation / water availability issue"
+  },
+  {
+    "reason": "Low yield",
+    "count": 37,
+    "pct": 20.4,
+    "category": "other",
+    "color": "#4E342E",
+    "actionable": true,
+    "action": "Address: Low yield"
+  },
+  {
+    "reason": "High production cost",
+    "count": 31,
+    "pct": 17.1,
+    "category": "other",
+    "color": "#37474F",
+    "actionable": true,
+    "action": "Address: High production cost"
+  },
+  {
+    "reason": "Poor seed quality",
+    "count": 25,
+    "pct": 13.8,
+    "category": "inputs",
+    "color": "#DC2626",
+    "actionable": true,
+    "action": "Address: Poor seed quality"
+  },
+  {
+    "reason": "Pest/disease",
+    "count": 14,
+    "pct": 7.7,
+    "category": "climate",
+    "color": "#D97706",
+    "actionable": true,
+    "action": "Address: Pest/disease"
+  },
+  {
+    "reason": "Land unsuitability (soil/terrain issues etc)",
+    "count": 13,
+    "pct": 7.2,
+    "category": "land",
+    "color": "#F59E0B",
+    "actionable": true,
+    "action": "Address: Land unsuitability (soil/terrain issues etc)"
+  },
+  {
+    "reason": "Wildlife damage",
+    "count": 13,
+    "pct": 7.2,
+    "category": "climate",
+    "color": "#7C3AED",
+    "actionable": true,
+    "action": "Address: Wildlife damage"
+  },
+  {
+    "reason": "Delay in MFEC procurement/payment",
+    "count": 6,
+    "pct": 3.3,
+    "category": "other",
+    "color": "#0891B2",
+    "actionable": true,
+    "action": "Address: Delay in MFEC procurement/payment"
   }
 ]

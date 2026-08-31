@@ -214,11 +214,11 @@ export default function Home() {
   };
 
   const legendItems = [
-    { color: '#5F7D68', label: 'High (75–100)' },
-    { color: '#388E3C', label: 'Good (60–74)' },
-    { color: '#8BC34A', label: 'Medium (50–59)' },
-    { color: '#FDD835', label: 'Low (40–49)' },
-    { color: '#E53935', label: 'Very Low (<40)' },
+    { color: '#F5A3A4', label: 'High (75–100)' },
+    { color: '#8CC6D9', label: 'Good (60–74)' },
+    { color: '#C4A8E8', label: 'Medium (50–59)' },
+    { color: '#AFD3B7', label: 'Low (40–49)' },
+    { color: '#F9E68C', label: 'Very Low (<40)' },
   ];
 
 

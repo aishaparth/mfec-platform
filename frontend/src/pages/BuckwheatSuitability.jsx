@@ -7,19 +7,18 @@ import {
 import BuckwheatMap from '../components/BuckwheatMap';
 import { getSuitColor, getSuitClass, getSuitBadgeStyle, demData, lulcData } from '../data/districtData';
 import { farmerPoints, SEGMENT_META } from '../data/farmerData';
-import { REVIVAL_INSIGHT } from '../data/buckwheatReturnConditions';
-import { PRODUCTIVITY_SUMMARY } from '../data/buckwheatProductivity';
 import { useData } from '../context/DataContext';
 
+// User-supplied pastel palette (pink/blue/purple/green/yellow), High->Very Low.
 const SUITABILITY_LEGEND = [
-  { color: '#1B5E20', label: 'High (86–100)' },
-  { color: '#388E3C', label: 'Medium-High (66–85)' },
-  { color: '#8BC34A', label: 'Medium (46–65)' },
-  { color: '#FDD835', label: 'Low (26–45)' },
-  { color: '#E53935', label: 'Very Low (<26)' },
+  { color: '#F5A3A4', label: 'High (86–100)' },
+  { color: '#8CC6D9', label: 'Medium-High (66–85)' },
+  { color: '#C4A8E8', label: 'Medium (46–65)' },
+  { color: '#AFD3B7', label: 'Low (26–45)' },
+  { color: '#F9E68C', label: 'Very Low (<26)' },
 ];
 
-const PIE_COLORS = ['#1B5E20', '#F9A825', '#E53935'];
+const PIE_COLORS = ['#F5A3A4', '#8CC6D9', '#C4A8E8'];
 
 const SCENARIO_META = {
   baseline: { label: 'Baseline',        sublabel: 'Current Climate',  color: '#1B5E20', bg: '#E8F5E9', description: 'WorldClim v2.1 · 1970–2000 normals',       meaning: 'What farmers experience today. The reference point all other scores are compared against.' },
@@ -122,28 +121,30 @@ function getPriorityTier(districtName) {
   return 'p3';
 }
 
+// Same user-supplied pastel palette as suitability (pink/blue/purple), top
+// 3 of the 5 hues since priority only has 3 tiers.
 const PRIORITY_META = {
   p1: {
     label: 'Priority 1 — Invest Now',
-    color: '#166534', bg: '#DCFCE7', border: '#86EFAC',
+    color: '#F5A3A4', bg: '#FCEBEC', border: '#F5A3A4',
     desc: 'High return expected — land is suitable AND the farmer programme base is strong. Intervene in the current phase.',
   },
   p2: {
     label: 'Priority 2 — Prepare First',
-    color: '#92400E', bg: '#FEF3C7', border: '#FCD34D',
+    color: '#8CC6D9', bg: '#EAF6FA', border: '#8CC6D9',
     desc: 'Good suitability or programme potential, but critical gaps need closing before scaling. Build readiness now.',
   },
   p3: {
     label: 'Priority 3 — Hold',
-    color: '#374151', bg: '#F3F4F6', border: '#D1D5DB',
+    color: '#C4A8E8', bg: '#F4EEFC', border: '#C4A8E8',
     desc: 'Low suitability and/or very weak programme base. Investment in this phase is not recommended — revisit in 2–3 years.',
   },
 };
 
 const PRIORITY_LEGEND = [
-  { color: '#166534', label: 'Priority 1 — Invest Now' },
-  { color: '#92400E', label: 'Priority 2 — Prepare First' },
-  { color: '#374151', label: 'Priority 3 — Hold' },
+  { color: '#F5A3A4', label: 'Priority 1 — Invest Now' },
+  { color: '#8CC6D9', label: 'Priority 2 — Prepare First' },
+  { color: '#C4A8E8', label: 'Priority 3 — Hold' },
 ];
 
 const PAGE_TABS = [
@@ -257,11 +258,11 @@ function buildBuckwheatReportHTML(suitabilityData, scenarioScores) {
   <table>
     <thead><tr><th>Class</th><th>Score Range</th><th>Interpretation</th></tr></thead>
     <tbody>
-      <tr><td style="padding:6px 10px;background:#E8F5E9;color:#1B5E20;font-weight:700">High</td><td style="padding:6px 10px;text-align:center;border-bottom:1px solid #e5e7eb">86–100</td><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">Optimal bioclimatic conditions. Programme investment strongly recommended.</td></tr>
-      <tr><td style="padding:6px 10px;background:#F1F8E9;color:#388E3C;font-weight:700">Medium-High</td><td style="padding:6px 10px;text-align:center;border-bottom:1px solid #e5e7eb">66–85</td><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">Good conditions. Suitable for expansion with full support package.</td></tr>
-      <tr><td style="padding:6px 10px;background:#F9FBE7;color:#8BC34A;font-weight:700">Medium</td><td style="padding:6px 10px;text-align:center;border-bottom:1px solid #e5e7eb">46–65</td><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">Marginal. Field validation required before programme commitment.</td></tr>
-      <tr><td style="padding:6px 10px;background:#FFF8E1;color:#E65100;font-weight:700">Low</td><td style="padding:6px 10px;text-align:center;border-bottom:1px solid #e5e7eb">26–45</td><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">Suboptimal. Not recommended for current programme phase.</td></tr>
-      <tr><td style="padding:6px 10px;background:#FFEBEE;color:#C62828;font-weight:700">Very Low</td><td style="padding:6px 10px;text-align:center">0–25</td><td style="padding:6px 10px">Unsuitable. Investment not recommended.</td></tr>
+      <tr><td style="padding:6px 10px;background:#FCEBEC;color:#B3474A;font-weight:700">High</td><td style="padding:6px 10px;text-align:center;border-bottom:1px solid #e5e7eb">86–100</td><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">Optimal bioclimatic conditions. Programme investment strongly recommended.</td></tr>
+      <tr><td style="padding:6px 10px;background:#EAF6FA;color:#2E7A93;font-weight:700">Medium-High</td><td style="padding:6px 10px;text-align:center;border-bottom:1px solid #e5e7eb">66–85</td><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">Good conditions. Suitable for expansion with full support package.</td></tr>
+      <tr><td style="padding:6px 10px;background:#F4EEFC;color:#7B4FA6;font-weight:700">Medium</td><td style="padding:6px 10px;text-align:center;border-bottom:1px solid #e5e7eb">46–65</td><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">Marginal. Field validation required before programme commitment.</td></tr>
+      <tr><td style="padding:6px 10px;background:#EEF7F0;color:#4B8058;font-weight:700">Low</td><td style="padding:6px 10px;text-align:center;border-bottom:1px solid #e5e7eb">26–45</td><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">Suboptimal. Not recommended for current programme phase.</td></tr>
+      <tr><td style="padding:6px 10px;background:#FDF9E9;color:#93750A;font-weight:700">Very Low</td><td style="padding:6px 10px;text-align:center">0–25</td><td style="padding:6px 10px">Unsuitable. Investment not recommended.</td></tr>
     </tbody>
   </table>
   <p class="note">AUC: model discrimination ability. AUC &gt; 0.9 = Excellent. Values above 0.99 indicate very high predictive accuracy. LODO AUC = spatial leave-one-district-out cross-validation score per district.</p>
@@ -512,10 +513,10 @@ function downloadBRICReport() {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function terrainClassStyle(cls) {
-  if (cls === 'Optimal')    return { background: '#E8F5E9', color: '#1B5E20', border: '1px solid #A5D6A7' };
-  if (cls === 'Good')       return { background: '#E3F2FD', color: '#0D47A1', border: '1px solid #90CAF9' };
-  if (cls === 'Marginal')   return { background: '#FFF8E1', color: '#E65100', border: '1px solid #FFD54F' };
-  return { background: '#FFEBEE', color: '#C62828', border: '1px solid #EF9A9A' };
+  if (cls === 'Optimal')    return { background: '#FCEBEC', color: '#B3474A', border: '1px solid #F5A3A4' };
+  if (cls === 'Good')       return { background: '#EAF6FA', color: '#2E7A93', border: '1px solid #8CC6D9' };
+  if (cls === 'Marginal')   return { background: '#F4EEFC', color: '#7B4FA6', border: '1px solid #C4A8E8' };
+  return { background: '#FDF9E9', color: '#93750A', border: '1px solid #F9E68C' };
 }
 
 // Ray-casting point-in-polygon test; works with GeoJSON Polygon and MultiPolygon
@@ -541,6 +542,7 @@ export default function BuckwheatSuitability() {
   const {
     suitabilityData, dropoutReasons, returnConditions, yieldBands,
     seedSources, cropSubstitution, PROGRAMME_TOTALS, scenarioScores,
+    PRODUCTIVITY_SUMMARY, REVIVAL_INSIGHT,
   } = useData();
   const [pageTab, setPageTab]           = useState('suitability');
   const [scenario, setScenario]         = useState('baseline');
@@ -1139,11 +1141,11 @@ export default function BuckwheatSuitability() {
                     <div style={{ fontSize: '0.6rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', color: '#6B7280', marginBottom: 6 }}>What does the score mean?</div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                       {[
-                        { range: '86–100', color: '#1B5E20', bg: '#E8F5E9', label: 'Optimal', plain: 'Climate is ideal — nature fully supports buckwheat here.' },
-                        { range: '66–85',  color: '#388E3C', bg: '#F1F8E9', label: 'Good',    plain: 'Good conditions with minor limitations — strong candidate.' },
-                        { range: '46–65',  color: '#8BC34A', bg: '#F9FBE7', label: 'Marginal', plain: 'Some climate constraints — workable with the right support.' },
-                        { range: '26–45',  color: '#E65100', bg: '#FFF8E1', label: 'Risky',   plain: 'Climate creates real barriers; not recommended without field validation.' },
-                        { range: '0–25',   color: '#C62828', bg: '#FFEBEE', label: 'Unsuitable', plain: 'Climate conditions are unfavourable for buckwheat.' },
+                        { range: '86–100', color: '#B3474A', bg: '#FCEBEC', label: 'Optimal', plain: 'Climate is ideal — nature fully supports buckwheat here.' },
+                        { range: '66–85',  color: '#2E7A93', bg: '#EAF6FA', label: 'Good',    plain: 'Good conditions with minor limitations — strong candidate.' },
+                        { range: '46–65',  color: '#7B4FA6', bg: '#F4EEFC', label: 'Marginal', plain: 'Some climate constraints — workable with the right support.' },
+                        { range: '26–45',  color: '#4B8058', bg: '#EEF7F0', label: 'Risky',   plain: 'Climate creates real barriers; not recommended without field validation.' },
+                        { range: '0–25',   color: '#93750A', bg: '#FDF9E9', label: 'Unsuitable', plain: 'Climate conditions are unfavourable for buckwheat.' },
                       ].map(s => (
                         <div key={s.range} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                           <div style={{ width: 8, height: 8, borderRadius: 2, background: s.color, flexShrink: 0 }} />
@@ -1252,11 +1254,11 @@ export default function BuckwheatSuitability() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', marginBottom: 16, padding: '10px 14px', background: '#F9FAFB', borderRadius: 8, border: '1px solid #E5E7EB', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#6B7280', marginRight: 4 }}>Suitability tier:</span>
                 {[
-                  { label: 'High (86–100)',       color: '#1B5E20' },
-                  { label: 'Medium-High (66–85)', color: '#388E3C' },
-                  { label: 'Medium (46–65)',       color: '#8BC34A' },
-                  { label: 'Low (26–45)',          color: '#E65100' },
-                  { label: 'Very Low (<26)',       color: '#C62828' },
+                  { label: 'High (86–100)',       color: '#F5A3A4' },
+                  { label: 'Medium-High (66–85)', color: '#8CC6D9' },
+                  { label: 'Medium (46–65)',       color: '#C4A8E8' },
+                  { label: 'Low (26–45)',          color: '#AFD3B7' },
+                  { label: 'Very Low (<26)',       color: '#F9E68C' },
                 ].map(t => (
                   <div key={t.label} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                     <div style={{ width: 12, height: 12, borderRadius: 3, background: t.color, flexShrink: 0 }} />
@@ -1905,7 +1907,7 @@ export default function BuckwheatSuitability() {
                 {/* Yield Distribution */}
                 <div style={{ background: '#F8FAFC', borderRadius: 14, padding: '20px 22px', border: '1px solid var(--border)' }}>
                   <div style={{ marginBottom: 14 }}>
-                    <div style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#92400E', marginBottom: 4 }}>Harvest Per Farm · n=55 current farmers</div>
+                    <div style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#92400E', marginBottom: 4 }}>Harvest Per Farm · n={PRODUCTIVITY_SUMMARY.sampleSize} current farmers</div>
                     <div style={{ fontSize: '1rem', fontWeight: 800, color: '#1F2937' }}>Yield Distribution</div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4, flexWrap: 'wrap' }}>
                       <span style={{ fontSize: '0.72rem', color: '#6B7280' }}>Median: <strong style={{ color: '#E65100' }}>{PRODUCTIVITY_SUMMARY.medianYield_kg} kg</strong></span>
@@ -1932,7 +1934,7 @@ export default function BuckwheatSuitability() {
                 {/* Seed System */}
                 <div style={{ background: '#F8FAFC', borderRadius: 14, padding: '20px 22px', border: '1px solid var(--border)' }}>
                   <div style={{ marginBottom: 14 }}>
-                    <div style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#0891B2', marginBottom: 4 }}>Seed System · n=55 current farmers</div>
+                    <div style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: '#0891B2', marginBottom: 4 }}>Seed System · n={PRODUCTIVITY_SUMMARY.sampleSize} current farmers</div>
                     <div style={{ fontSize: '1rem', fontWeight: 800, color: '#1F2937' }}>Where Farmers Get Their Seed</div>
                   </div>
                   <ResponsiveContainer width="100%" height={160}>

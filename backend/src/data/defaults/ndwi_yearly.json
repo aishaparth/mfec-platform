@@ -1,0 +1,74 @@
+[
+  {
+    "district": "East Garo Hills",
+    "year": 2026,
+    "ndwi": -0.178,
+    "moistureStress": "Medium"
+  },
+  {
+    "district": "East Khasi Hills",
+    "year": 2026,
+    "ndwi": -0.167,
+    "moistureStress": "Medium"
+  },
+  {
+    "district": "West Jaintia Hills",
+    "year": 2026,
+    "ndwi": -0.118,
+    "moistureStress": "Low"
+  },
+  {
+    "district": "Ri Bhoi",
+    "year": 2026,
+    "ndwi": -0.117,
+    "moistureStress": "Low"
+  },
+  {
+    "district": "South Garo Hills",
+    "year": 2026,
+    "ndwi": -0.212,
+    "moistureStress": "High"
+  },
+  {
+    "district": "West Garo Hills",
+    "year": 2026,
+    "ndwi": -0.067,
+    "moistureStress": "None"
+  },
+  {
+    "district": "West Khasi Hills",
+    "year": 2026,
+    "ndwi": -0.223,
+    "moistureStress": "High"
+  },
+  {
+    "district": "North Garo Hills",
+    "year": 2026,
+    "ndwi": -0.062,
+    "moistureStress": "None"
+  },
+  {
+    "district": "East Jaintia Hills",
+    "year": 2026,
+    "ndwi": -0.159,
+    "moistureStress": "Medium"
+  },
+  {
+    "district": "South West Khasi Hills",
+    "year": 2026,
+    "ndwi": -0.17,
+    "moistureStress": "Medium"
+  },
+  {
+    "district": "South West Garo Hills",
+    "year": 2026,
+    "ndwi": -0.052,
+    "moistureStress": "None"
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "year": 2026,
+    "ndwi": -0.146,
+    "moistureStress": "Medium"
+  }
+]

@@ -1,0 +1,462 @@
+[
+  {
+    "district": "Eastern West Khasi Hills",
+    "block": "Mawthadraishan",
+    "areaSqKm": 399.6,
+    "suitabilityScore": 52,
+    "programmeScore": 76,
+    "combinedScore": 64,
+    "activeFarmers": 16,
+    "dropoutFarmers": 24
+  },
+  {
+    "district": "Eastern West Khasi Hills",
+    "block": "Mairang",
+    "areaSqKm": 867.8,
+    "suitabilityScore": 26,
+    "programmeScore": 57,
+    "combinedScore": 42,
+    "activeFarmers": 6,
+    "dropoutFarmers": 1
+  },
+  {
+    "district": "West Khasi Hills",
+    "block": "Nongstoin",
+    "areaSqKm": 1059.0,
+    "suitabilityScore": 19,
+    "programmeScore": 66,
+    "combinedScore": 42,
+    "activeFarmers": 12,
+    "dropoutFarmers": 11
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Sohiong",
+    "areaSqKm": 186.5,
+    "suitabilityScore": 57,
+    "programmeScore": 0,
+    "combinedScore": 28,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Mawpat",
+    "areaSqKm": 56.2,
+    "suitabilityScore": 56,
+    "programmeScore": 0,
+    "combinedScore": 28,
+    "activeFarmers": 0,
+    "dropoutFarmers": 14
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Mylliem",
+    "areaSqKm": 167.3,
+    "suitabilityScore": 53,
+    "programmeScore": 0,
+    "combinedScore": 26,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Mawryngkneng",
+    "areaSqKm": 323.4,
+    "suitabilityScore": 32,
+    "programmeScore": 20,
+    "combinedScore": 26,
+    "activeFarmers": 3,
+    "dropoutFarmers": 11
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Mawphlang",
+    "areaSqKm": 173.1,
+    "suitabilityScore": 51,
+    "programmeScore": 0,
+    "combinedScore": 26,
+    "activeFarmers": 0,
+    "dropoutFarmers": 2
+  },
+  {
+    "district": "South West Khasi Hills",
+    "block": "Mawkyrwat",
+    "areaSqKm": 744.3,
+    "suitabilityScore": 29,
+    "programmeScore": 17,
+    "combinedScore": 23,
+    "activeFarmers": 1,
+    "dropoutFarmers": 2
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Mawlai",
+    "areaSqKm": 32.0,
+    "suitabilityScore": 32,
+    "programmeScore": 7,
+    "combinedScore": 20,
+    "activeFarmers": 1,
+    "dropoutFarmers": 13
+  },
+  {
+    "district": "West Jaintia Hills",
+    "block": "Thadlaskein",
+    "areaSqKm": 797.5,
+    "suitabilityScore": 24,
+    "programmeScore": 9,
+    "combinedScore": 16,
+    "activeFarmers": 2,
+    "dropoutFarmers": 60
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Khatarshnong Laitkroh",
+    "areaSqKm": 341.1,
+    "suitabilityScore": 32,
+    "programmeScore": 0,
+    "combinedScore": 16,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Mawkynrew",
+    "areaSqKm": 377.6,
+    "suitabilityScore": 26,
+    "programmeScore": 0,
+    "combinedScore": 13,
+    "activeFarmers": 0,
+    "dropoutFarmers": 1
+  },
+  {
+    "district": "Ri Bhoi",
+    "block": "Bhoirymbong",
+    "areaSqKm": 328.4,
+    "suitabilityScore": 6,
+    "programmeScore": 12,
+    "combinedScore": 9,
+    "activeFarmers": 1,
+    "dropoutFarmers": 4
+  },
+  {
+    "district": "West Jaintia Hills",
+    "block": "Laskein",
+    "areaSqKm": 529.5,
+    "suitabilityScore": 15,
+    "programmeScore": 0,
+    "combinedScore": 8,
+    "activeFarmers": 0,
+    "dropoutFarmers": 1
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Mawsynram",
+    "areaSqKm": 477.3,
+    "suitabilityScore": 13,
+    "programmeScore": 0,
+    "combinedScore": 6,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Shella Bholaganj",
+    "areaSqKm": 288.8,
+    "suitabilityScore": 10,
+    "programmeScore": 0,
+    "combinedScore": 5,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Jaintia Hills",
+    "block": "Saipung",
+    "areaSqKm": 1071.9,
+    "suitabilityScore": 6,
+    "programmeScore": 0,
+    "combinedScore": 3,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "Ri Bhoi",
+    "block": "Umsning",
+    "areaSqKm": 672.7,
+    "suitabilityScore": 3,
+    "programmeScore": 0,
+    "combinedScore": 2,
+    "activeFarmers": 0,
+    "dropoutFarmers": 3
+  },
+  {
+    "district": "East Jaintia Hills",
+    "block": "Khliehriat",
+    "areaSqKm": 971.3,
+    "suitabilityScore": 5,
+    "programmeScore": 0,
+    "combinedScore": 2,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Jaintia Hills",
+    "block": "Amlarem",
+    "areaSqKm": 446.8,
+    "suitabilityScore": 5,
+    "programmeScore": 0,
+    "combinedScore": 2,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Khasi Hills",
+    "block": "Pynursla",
+    "areaSqKm": 391.0,
+    "suitabilityScore": 4,
+    "programmeScore": 0,
+    "combinedScore": 2,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Khasi Hills",
+    "block": "Mawshynrut",
+    "areaSqKm": 1605.3,
+    "suitabilityScore": 2,
+    "programmeScore": 0,
+    "combinedScore": 1,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "Ri Bhoi",
+    "block": "Jirang",
+    "areaSqKm": 663.8,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 2
+  },
+  {
+    "district": "Ri Bhoi",
+    "block": "Umling",
+    "areaSqKm": 705.1,
+    "suitabilityScore": 1,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "South West Khasi Hills",
+    "block": "Ranikor",
+    "areaSqKm": 575.7,
+    "suitabilityScore": 1,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "North Garo Hills",
+    "block": "Kharkutta",
+    "areaSqKm": 429.9,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "North Garo Hills",
+    "block": "Bajengdoba",
+    "areaSqKm": 334.6,
+    "suitabilityScore": 1,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Garo Hills",
+    "block": "Samanda",
+    "areaSqKm": 547.2,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Garo Hills",
+    "block": "Dambo Rongjeng",
+    "areaSqKm": 531.1,
+    "suitabilityScore": 1,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "South West Garo Hills",
+    "block": "Zikzak",
+    "areaSqKm": 400.5,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "South West Garo Hills",
+    "block": "Betasing",
+    "areaSqKm": 171.2,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "South Garo Hills",
+    "block": "Gasuapara",
+    "areaSqKm": 341.9,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "South Garo Hills",
+    "block": "Baghmara",
+    "areaSqKm": 472.3,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "South Garo Hills",
+    "block": "Chokpot",
+    "areaSqKm": 590.7,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "South Garo Hills",
+    "block": "Rongara",
+    "areaSqKm": 558.6,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Garo Hills",
+    "block": "Dalu",
+    "areaSqKm": 387.4,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Garo Hills",
+    "block": "Gambegre",
+    "areaSqKm": 241.2,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Garo Hills",
+    "block": "Rongram",
+    "areaSqKm": 666.0,
+    "suitabilityScore": 1,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Garo Hills",
+    "block": "Dadenggiri",
+    "areaSqKm": 585.7,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Garo Hills",
+    "block": "Selsella",
+    "areaSqKm": 326.8,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Garo Hills",
+    "block": "Tikrikilla",
+    "areaSqKm": 316.0,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "East Garo Hills",
+    "block": "Songsak",
+    "areaSqKm": 635.4,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "West Garo Hills",
+    "block": "Demdemma",
+    "areaSqKm": 171.1,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "South West Garo Hills",
+    "block": "Rerapara",
+    "areaSqKm": 159.3,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  },
+  {
+    "district": "North Garo Hills",
+    "block": "Resubelpara",
+    "areaSqKm": 307.2,
+    "suitabilityScore": 0,
+    "programmeScore": 0,
+    "combinedScore": 0,
+    "activeFarmers": 0,
+    "dropoutFarmers": 0
+  }
+]

@@ -1,0 +1,8 @@
+[
+  { "stationId": "255310090304501", "year": 2026, "month": "Jan", "levelM": 4.32 },
+  { "stationId": "255310090304501", "year": 2026, "month": "Feb", "levelM": 4.51 },
+  { "stationId": "255310090304501", "year": 2026, "month": "Mar", "levelM": 4.88 },
+  { "stationId": "253709090460301", "year": 2026, "month": "Jan", "levelM": 3.75 },
+  { "stationId": "253709090460301", "year": 2026, "month": "Feb", "levelM": 3.90 },
+  { "stationId": "253709090460301", "year": 2026, "month": "Mar", "levelM": 4.10 }
+]
